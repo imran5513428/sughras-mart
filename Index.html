@@ -1,0 +1,1446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#273449">
+  <meta name="description" content="Shop carefully selected chatpata food essentials, kitchen supplies and everyday grocery finds from Sughra's Mart. Serving Islamabad and Rawalpindi.">
+  <title>Sughra's Mart | Everyday Essentials. Better Prices.</title>
+
+  <style>
+    :root {
+      --navy: #273449;
+      --navy-light: #35465f;
+      --gold: #c9a86a;
+      --cream: #fbf8f1;
+      --white: #ffffff;
+      --text: #263244;
+      --muted: #6f7782;
+      --border: #e9e5dc;
+      --green: #218653;
+      --shadow: 0 8px 28px rgba(39, 52, 73, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
+
+    /* Header */
+
+    .top-strip {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 7px 12px;
+      font-size: 12px;
+      letter-spacing: .3px;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: .5px;
+    }
+
+    .brand-tagline {
+      color: #9a7b45;
+      font-size: 10px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #a27e40;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 30px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: #fff;
+      border-radius: 50%;
+      width: 21px;
+      height: 21px;
+      margin-left: 5px;
+      font-size: 11px;
+    }
+
+    .whatsapp-button {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    /* Hero */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(201,168,106,.18), transparent 30%),
+        linear-gradient(120deg, #273449 0%, #35465f 65%, #47556a 100%);
+      color: #fff;
+      padding: 76px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      color: #e4c98e;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.15;
+      font-weight: normal;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: #e3c486;
+    }
+
+    .hero p {
+      max-width: 530px;
+      color: #e5e8ed;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .primary-button, .secondary-button {
+      display: inline-block;
+      border-radius: 5px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .primary-button {
+      background: var(--gold);
+      color: #202b3b;
+    }
+
+    .secondary-button {
+      border: 1px solid rgba(255,255,255,.65);
+      color: #fff;
+    }
+
+    /* Benefits */
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefit {
+      text-align: center;
+      padding: 5px;
+    }
+
+    .benefit strong {
+      display: block;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .benefit span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* General sections */
+
+    section.content-section {
+      padding: 58px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-heading small {
+      display: block;
+      color: #a27e40;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 31px;
+      font-weight: normal;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* Categories */
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .category-card {
+      min-height: 130px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 12px;
+      text-align: center;
+      color: var(--navy);
+      transition: .2s ease;
+    }
+
+    .category-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .category-symbol {
+      display: block;
+      color: #a27e40;
+      font-family: Georgia, serif;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .category-card strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    /* Product catalogue */
+
+    .products-section {
+      background: #fcfbf8;
+    }
+
+    .catalogue-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      width: min(390px, 100%);
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 5px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .filter-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 13px;
+      border-radius: 25px;
+      font-size: 12px;
+    }
+
+    .filter-button.active,
+    .filter-button:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,.025);
+    }
+
+    .product-image {
+      height: 190px;
+      background: #f3f1eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-placeholder {
+      color: #a99b7d;
+      font-family: Georgia, serif;
+      font-size: 16px;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-category {
+      color: #a27e40;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .product-info h3 {
+      color: var(--navy);
+      font-size: 15px;
+      margin: 5px 0;
+    }
+
+    .product-description {
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 36px;
+    }
+
+    .product-pack {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .product-price {
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .add-button {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .add-button:hover {
+      background: #405574;
+    }
+
+    .empty-catalogue {
+      background: #fff;
+      border: 1px dashed #d8c9a9;
+      border-radius: 8px;
+      padding: 42px 20px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .empty-catalogue h3 {
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .empty-catalogue p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 420px;
+      margin: auto;
+    }
+
+    /* About / delivery */
+
+    .about-section {
+      background: var(--cream);
+    }
+
+    .about-copy {
+      max-width: 720px;
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-copy strong {
+      color: var(--navy);
+    }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .delivery-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 23px;
+    }
+
+    .delivery-card h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .delivery-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Contact */
+
+    .contact-band {
+      background: var(--navy);
+      color: #fff;
+      padding: 42px 0;
+      text-align: center;
+    }
+
+    .contact-band h2 {
+      font-family: Georgia, serif;
+      font-size: 29px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .contact-band p {
+      color: #e0e4e9;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-band .whatsapp-button {
+      display: inline-block;
+      padding: 12px 22px;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #1d2838;
+      color: #fff;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    footer .footer-brand {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      margin-bottom: 5px;
+    }
+
+    footer p {
+      color: #c4cbd4;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 15px 0;
+      font-size: 12px;
+    }
+
+    /* Cart drawer */
+
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 100;
+    }
+
+    .cart-overlay.open {
+      display: block;
+    }
+
+    .cart-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(420px, 100%);
+      background: #fff;
+      padding: 22px;
+      overflow-y: auto;
+      box-shadow: -5px 0 25px rgba(0,0,0,.12);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .cart-header h2 {
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-weight: normal;
+    }
+
+    .close-cart {
+      border: none;
+      background: transparent;
+      font-size: 26px;
+      color: var(--muted);
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 35px 5px;
+      font-size: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item h4 {
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .cart-item p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 7px;
+    }
+
+    .quantity-controls button {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 4px;
+      width: 25px;
+      height: 25px;
+      color: var(--navy);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 0;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    .cart-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 15px;
+    }
+
+    .checkout-button {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 14px;
+      font-weight: bold;
+    }
+
+    .checkout-button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 850px) {
+      nav {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .top-strip {
+        font-size: 10px;
+      }
+
+      .header-inner {
+        min-height: 66px;
+        gap: 8px;
+      }
+
+      .brand-name {
+        font-size: 20px;
+      }
+
+      .brand-tagline {
+        font-size: 8px;
+        letter-spacing: .8px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .cart-button {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .header-actions .whatsapp-button {
+        display: none;
+      }
+
+      .hero {
+        padding: 55px 0 60px;
+      }
+
+      .hero h1 {
+        font-size: 37px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .benefits {
+        gap: 5px;
+        padding: 18px 0;
+      }
+
+      .benefit strong {
+        font-size: 11px;
+      }
+
+      .benefit span {
+        font-size: 10px;
+      }
+
+      section.content-section {
+        padding: 43px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .category-card {
+        min-height: 110px;
+        padding: 16px 8px;
+      }
+
+      .catalogue-tools {
+        display: block;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .product-image {
+        height: 145px;
+      }
+
+      .product-info {
+        padding: 11px;
+      }
+
+      .product-info h3 {
+        font-size: 13px;
+      }
+
+      .product-description {
+        font-size: 11px;
+      }
+
+      .product-price {
+        font-size: 14px;
+      }
+
+      .add-button {
+        padding: 8px 9px;
+        font-size: 10px;
+      }
+
+      .delivery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-band h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-strip">
+    Serving Rawalpindi & Islamabad | Order conveniently on WhatsApp
+  </div>
+
+  <header>
+    <div class="container header-inner">
+
+      <a href="#" class="brand">
+        <span class="brand-name">SUGHRA'S MART</span>
+        <span class="brand-tagline">Everyday Essentials. Better Prices.</span>
+      </a>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#delivery">Delivery Info</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-button" onclick="openCart()">
+          My Order <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a class="whatsapp-button"
+           href="https://wa.me/923335513428"
+           target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Welcome to Sughra's Mart</div>
+
+          <h1>
+            Your Favourite <span>Chatpata Essentials</span>,
+            All in One Place!
+          </h1>
+
+          <p>
+            Discover carefully selected food essentials, tasty finds
+            and practical kitchen supplies — with value that makes
+            everyday shopping easier.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#products" class="primary-button">Explore Products</a>
+            <a href="#categories" class="secondary-button">Shop Categories</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+
+    <div class="container">
+      <div class="benefits">
+        <div class="benefit">
+          <strong>Carefully Selected</strong>
+          <span>Useful everyday finds</span>
+        </div>
+        <div class="benefit">
+          <strong>Better-Value Shopping</strong>
+          <span>Prices worth checking</span>
+        </div>
+        <div class="benefit">
+          <strong>Local Delivery</strong>
+          <span>Islamabad & Rawalpindi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+
+    <section class="content-section" id="categories">
+      <div class="container">
+
+        <div class="section-heading">
+          <small>Find what you need</small>
+          <h2>Shop by Category</h2>
+          <p>A carefully chosen range for your kitchen and home.</p>
+        </div>
+
+        <div class="category-grid">
+
+          <a href="#products" class="category-card"
+             onclick="selectCategory('chaat-snacks')">
+            <span class="category-symbol">01</span>
+            <strong>Chaat & Snacks</strong>
+          </a>
+
+          <a href="#products" class="category-card"
+             onclick="selectCategory('masalas-chutneys')">
+            <span class="category-symbol">02</span>
+            <strong>Masalas & Chutneys</strong>
+          </a>
+
+          <a href="#products" class="category-card"
+             onclick="selectCategory('frozen-food')">
+            <span class="category-symbol">03</span>
+            <strong>Frozen Food</strong>
+          </a>
+
+          <a href="#products" class="category-card"
+             onclick="selectCategory('kitchen-essentials')">
+            <span class="category-symbol">04</span>
+            <strong>Kitchen Essentials</strong>
+          </a>
+
+          <a href="#products" class="category-card"
+             onclick="selectCategory('grocery-drinks')">
+            <span class="category-symbol">05</span>
+            <strong>Selected Grocery & Drinks</strong>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+
+    <section class="content-section products-section" id="products">
+      <div class="container">
+
+        <div class="section-heading">
+          <small>Our selection</small>
+          <h2>Explore Our Products</h2>
+          <p>Browse our available products and build your WhatsApp order.</p>
+        </div>
+
+        <div class="catalogue-tools">
+          <div class="search-box">
+            <input
+              type="search"
+              id="productSearch"
+              placeholder="Search products..."
+              oninput="renderProducts()"
+              aria-label="Search products">
+          </div>
+        </div>
+
+        <div class="filter-list" id="filterList">
+          <button class="filter-button active"
+                  onclick="selectCategory('all')">All Products</button>
+          <button class="filter-button"
+                  onclick="selectCategory('chaat-snacks')">Chaat & Snacks</button>
+          <button class="filter-button"
+                  onclick="selectCategory('masalas-chutneys')">Masalas & Chutneys</button>
+          <button class="filter-button"
+                  onclick="selectCategory('frozen-food')">Frozen Food</button>
+          <button class="filter-button"
+                  onclick="selectCategory('kitchen-essentials')">Kitchen Essentials</button>
+          <button class="filter-button"
+                  onclick="selectCategory('grocery-drinks')">Grocery & Drinks</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+      </div>
+    </section>
+
+    <!-- About -->
+
+    <section class="content-section about-section">
+      <div class="container">
+        <div class="section-heading">
+          <small>A little about us</small>
+          <h2>Shopping Made More Thoughtful</h2>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            At <strong>Sughra's Mart</strong>, we believe everyday shopping
+            should be simple and sensible. Instead of offering endless
+            products, we focus on a selected range of food essentials,
+            chatpata favourites and practical kitchen items.
+            Our aim is to bring useful products and better-value finds
+            closer to homes in Islamabad and Rawalpindi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+
+    <section class="content-section" id="delivery">
+      <div class="container">
+
+        <div class="section-heading">
+          <small>Before you order</small>
+          <h2>Delivery & Payment</h2>
+          <p>Simple arrangements, confirmed with you before dispatch.</p>
+        </div>
+
+        <div class="delivery-grid">
+
+          <div class="delivery-card">
+            <h3>Delivery Area</h3>
+            <p>
+              We currently deliver across Rawalpindi and Islamabad.
+              Delivery charges are separate from product prices and
+              will be confirmed with you before dispatch.
+            </p>
+          </div>
+
+          <div class="delivery-card">
+            <h3>Payment Options</h3>
+            <p>
+              Cash on Delivery is available when your order is delivered
+              through our own delivery arrangement. For Bykea, inDrive
+              or other third-party courier services, advance payment
+              is required before dispatch.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+
+    <section class="contact-band" id="contact">
+      <div class="container">
+        <h2>Need Help With Your Order?</h2>
+        <p>Contact us on WhatsApp to check availability, delivery charges
+           or any product details.</p>
+
+        <a class="whatsapp-button"
+           href="https://wa.me/923335513428"
+           target="_blank" rel="noopener">
+          Chat With Us on WhatsApp
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">SUGHRA'S MART</div>
+      <p>Everyday Essentials. Better Prices.</p>
+
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <p>© <span id="year"></span> Sughra's Mart. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shopping Basket -->
+
+  <div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
+    <div class="cart-panel">
+
+      <div class="cart-header">
+        <h2>Your Order</h2>
+        <button class="close-cart" onclick="closeCart()"
+                aria-label="Close order">&times;</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-total">
+        <span>Estimated Subtotal</span>
+        <span id="cartTotal">Rs. 0</span>
+      </div>
+
+      <p class="cart-note">
+        Delivery charges are not included. Product availability,
+        final total, delivery charges and payment method will be
+        confirmed with you on WhatsApp.
+      </p>
+
+      <button class="checkout-button" id="checkoutButton"
+              onclick="sendWhatsAppOrder()" disabled>
+        Send Order on WhatsApp
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    /*
+      PRODUCT LIST
+
+      The catalogue is intentionally empty for now.
+      When you provide actual products, we will add them here.
+
+      Example product format:
+
+      {
+        id: 1,
+        name: "Example Product",
+        category: "chaat-snacks",
+        description: "Short product description",
+        price: 250,
+        pack: "1 pack",
+        image: "images/example-product.jpg",
+        available: true
+      }
+
+      Categories:
+      chaat-snacks
+      masalas-chutneys
+      frozen-food
+      kitchen-essentials
+      grocery-drinks
+    */
+
+    const products = [];
+
+    const categoryNames = {
+      "chaat-snacks": "Chaat & Snacks",
+      "masalas-chutneys": "Masalas & Chutneys",
+      "frozen-food": "Frozen Food",
+      "kitchen-essentials": "Kitchen Essentials",
+      "grocery-drinks": "Grocery & Drinks"
+    };
+
+    let activeCategory = "all";
+    let cart = [];
+
+    function formatPrice(price) {
+      return "Rs. " + Number(price).toLocaleString("en-PK");
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const search = document.getElementById("productSearch")
+        .value.trim().toLowerCase();
+
+      const filtered = products.filter(product => {
+        const matchesCategory =
+          activeCategory === "all" ||
+          product.category === activeCategory;
+
+        const searchableText = [
+          product.name,
+          product.description,
+          categoryNames[product.category] || ""
+        ].join(" ").toLowerCase();
+
+        return matchesCategory &&
+          searchableText.includes(search) &&
+          product.available !== false;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-catalogue">
+            <h3>Our Product Selection Is Coming Soon</h3>
+            <p>
+              We are carefully selecting products for Sughra's Mart.
+              Please check back soon or contact us on WhatsApp
+              for information.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const imageHTML = product.image
+          ? `<img src="${escapeHTML(product.image)}"
+                  alt="${escapeHTML(product.name)}"
+                  onerror="this.style.display='none'">`
+          : `<span class="image-placeholder">Sughra's Mart</span>`;
+
+        return `
+          <article class="product-card">
+            <div class="product-image">
+              ${imageHTML}
+            </div>
+            <div class="product-info">
+              <span class="product-category">
+                ${escapeHTML(categoryNames[product.category] || "Product")}
+              </span>
+              <h3>${escapeHTML(product.name)}</h3>
+              <p class="product-description">
+                ${escapeHTML(product.description || "")}
+              </p>
+              <p class="product-pack">
+                ${escapeHTML(product.pack || "")}
+              </p>
+              <div class="product-bottom">
+                <span class="product-price">
+                  ${formatPrice(product.price)}
+                </span>
+                <button class="add-button"
+                        onclick="addToCart(${Number(product.id)})">
+                  Add to Order
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(category) {
+      activeCategory = category;
+
+      document.querySelectorAll(".filter-button").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      const buttons = document.querySelectorAll(".filter-button");
+      buttons.forEach(button => {
+        if (
+          (category === "all" && button.textContent.trim() === "All Products") ||
+          button.getAttribute("onclick") ===
+            `selectCategory('${category}')`
+        ) {
+          button.classList.add("active");
+        }
+      });
+
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const product = products.find(item => item.id === productId);
+      if (!product || product.available === false) return;
+
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: Number(product.price),
+          pack: product.pack || "",
+          quantity: 1
+        });
+      }
+
+      updateCart();
+      openCart();
+    }
+
+    function changeQuantity(productId, change) {
+      const item = cart.find(item => item.id === productId);
+      if (!item) return;
+
+      item.quantity += change;
+
+      if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== productId);
+      }
+
+      updateCart();
+    }
+
+    function updateCart() {
+      const totalQuantity = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+      );
+
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+      );
+
+      document.getElementById("cartCount").textContent = totalQuantity;
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+
+      const cartItems = document.getElementById("cartItems");
+      const checkoutButton = document.getElementById("checkoutButton");
+
+      checkoutButton.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="cart-empty">
+            Your order list is empty.<br>
+            Explore our products to get started.
+          </div>
+        `;
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <h4>${escapeHTML(item.name)}</h4>
+            <p>${escapeHTML(item.pack)} · ${formatPrice(item.price)}</p>
+            <div class="quantity-controls">
+              <button onclick="changeQuantity(${item.id}, -1)">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <strong>${formatPrice(item.price * item.quantity)}</strong>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      document.getElementById("cartOverlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      document.getElementById("cartOverlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function overlayClick(event) {
+      if (event.target.id === "cartOverlay") {
+        closeCart();
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return;
+
+      const lines = cart.map(item =>
+        `${item.name} (${item.pack}) x ${item.quantity} = ` +
+        formatPrice(item.price * item.quantity)
+      );
+
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+      );
+
+      const message = [
+        "Assalam-o-Alaikum Sughra's Mart!",
+        "",
+        "I would like to place an order:",
+        "",
+        ...lines,
+        "",
+        `Estimated product subtotal: ${formatPrice(total)}`,
+        "",
+        "Please confirm product availability, delivery charges,",
+        "final total and available payment/delivery arrangements.",
+        "",
+        "Thank you."
+      ].join("\n");
+
+      const whatsappURL =
+        "https://wa.me/923335513428?text=" +
+        encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
+    }
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    renderProducts();
+    updateCart();
+  </script>
+
+</body>
+</html>
