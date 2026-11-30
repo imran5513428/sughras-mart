@@ -1,428 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#273449">
-  <meta name="description" content="Discover chatpata favourites, speciality foods and carefully selected everyday essentials at Sughra's Mart. Serving Rawalpindi and Islamabad.">
-  <title>Sughra's Mart | Everyday Essentials. Better Prices.</title>
-  <style>
-    :root {
-      --navy:#273449; --navy-light:#35465f; --gold:#c9a86a; --gold-light:#e3c486;
-      --cream:#fbf8f1; --white:#fff; --text:#263244; --muted:#6f7782;
-      --border:#e9e5dc; --green:#218653; --shadow:0 8px 28px rgba(39,52,73,.08);
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--text);line-height:1.6}
-    button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-    .container{width:min(1160px,92%);margin:auto}
-    .top-strip{background:var(--navy);color:#fff;text-align:center;padding:7px 12px;font-size:12px;letter-spacing:.3px}
-    header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
-    .header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{display:flex;align-items:center;gap:11px;min-width:0;flex-shrink:0}
-    .brand-logo{width:51px;height:62px;object-fit:contain;display:block}
-    .brand-copy{display:flex;flex-direction:column;line-height:1.15}
-    .brand-name{color:var(--navy);font-family:Georgia,serif;font-size:23px;font-weight:bold;letter-spacing:.4px;white-space:nowrap}
-    .brand-tagline{color:#9a7b45;font-size:9px;letter-spacing:1.15px;text-transform:uppercase;margin-top:5px;white-space:nowrap}
-    nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:600}
-    nav a:hover,.footer-links a:hover{color:#a27e40}
-    .header-actions{display:flex;align-items:center;gap:9px}
-    .cart-button{border:1px solid var(--border);background:#fff;color:var(--navy);border-radius:30px;padding:9px 13px;font-weight:700;font-size:12px}
-    .cart-count{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#fff;border-radius:50%;width:21px;height:21px;margin-left:4px;font-size:11px}
-    .whatsapp-button{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:30px;padding:10px 15px;font-size:12px;font-weight:bold}
-    .hero{background:radial-gradient(circle at 85% 20%,rgba(201,168,106,.18),transparent 30%),linear-gradient(120deg,#273449 0%,#35465f 65%,#47556a 100%);color:#fff;padding:72px 0 78px;overflow:hidden}
-    .hero-content{max-width:720px}
-    .eyebrow{color:var(--gold-light);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold;margin-bottom:15px}
-    .hero h1{font-family:Georgia,serif;font-size:clamp(35px,5vw,55px);line-height:1.14;font-weight:normal;margin-bottom:17px;max-width:700px}
-    .hero h1 span{color:var(--gold-light)}
-    .hero p{max-width:540px;color:#e5e8ed;font-size:15px;margin-bottom:26px}
-    .hero-buttons{display:flex;flex-wrap:wrap;gap:11px}
-    .primary-button,.secondary-button{display:inline-block;border-radius:5px;padding:12px 21px;font-size:13px;font-weight:bold}
-    .primary-button{background:var(--gold);color:#202b3b}
-    .secondary-button{border:1px solid rgba(255,255,255,.65);color:#fff}
-    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:24px 0;border-bottom:1px solid var(--border)}
-    .benefit{text-align:center;padding:5px}.benefit strong{display:block;color:var(--navy);font-size:13px}
-    .benefit span{color:var(--muted);font-size:11px}
-    section.content-section{padding:56px 0}
-    .section-heading{text-align:center;margin-bottom:29px}
-    .section-heading small{display:block;color:#a27e40;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
-    .section-heading h2{color:var(--navy);font-family:Georgia,serif;font-size:30px;font-weight:normal}
-    .section-heading p{color:var(--muted);font-size:13px;margin-top:7px}
-    .category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
-    .category-card{min-height:143px;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:18px 12px 15px;text-align:center;color:var(--navy);transition:.2s ease;display:flex;flex-direction:column;align-items:center;justify-content:center}
-    .category-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow)}
-    .category-number{display:block;color:#a27e40;font-family:Georgia,serif;font-size:25px;margin-bottom:7px}
-    .category-card strong{display:block;font-size:12px;line-height:1.35}
-    .category-view{color:#9a7b45;font-size:10px;font-weight:bold;margin-top:9px;letter-spacing:.3px}
-    .category-view span{font-size:14px;margin-left:3px}
-    .products-section{background:#fcfbf8}
-    .catalogue-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:19px}
-    .search-box{width:min(390px,100%)}
-    .search-box input{width:100%;padding:12px 14px;border:1px solid var(--border);background:#fff;border-radius:5px;outline:none;font-size:13px}
-    .search-box input:focus{border-color:var(--gold)}
-    .filter-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}
-    .filter-button{border:1px solid var(--border);background:#fff;color:var(--navy);padding:8px 12px;border-radius:25px;font-size:11px}
-    .filter-button.active,.filter-button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
-    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-    .product-card{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-    .product-image{height:185px;background:#f3f1eb;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .product-image img{width:100%;height:100%;object-fit:contain;padding:10px}
-    .image-placeholder{color:#a99b7d;font-family:Georgia,serif;font-size:15px}
-    .product-info{padding:14px}
-    .product-category{color:#a27e40;text-transform:uppercase;font-size:9px;letter-spacing:1px;font-weight:bold}
-    .product-info h3{color:var(--navy);font-size:14px;margin:5px 0}
-    .product-description{color:var(--muted);font-size:11px;min-height:34px}
-    .product-pack{color:var(--muted);font-size:10px;margin-top:7px}
-    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:11px}
-    .product-price{color:var(--navy);font-size:16px;font-weight:bold}
-    .add-button{background:var(--navy);color:#fff;border:none;border-radius:4px;padding:8px 10px;font-size:11px;font-weight:bold}
-    .add-button:hover{background:#405574}
-    .product-order-controls{display:flex;align-items:center;gap:7px;margin-top:12px}
-    .product-quantity{width:70px;min-width:70px;padding:8px 5px;border:1px solid var(--border);border-radius:4px;color:var(--navy);background:#fff;font-size:13px;text-align:center}
-    .product-order-controls .add-button{flex:1}
-    .product-quantity:focus{outline:1px solid var(--gold);border-color:var(--gold)}
-    .empty-catalogue{background:#fff;border:1px dashed #d8c9a9;border-radius:8px;padding:40px 18px;text-align:center;grid-column:1/-1}
-    .empty-catalogue h3{color:var(--navy);font-family:Georgia,serif;font-size:22px;font-weight:normal;margin-bottom:7px}
-    .empty-catalogue p{color:var(--muted);font-size:12px;max-width:430px;margin:auto}
-    .about-section{background:var(--cream)}
-    .about-copy{max-width:720px;margin:auto;text-align:center;color:var(--muted);font-size:13px}
-    .about-copy strong{color:var(--navy)}
-    .delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:27px}
-    .delivery-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:22px}
-    .delivery-card h3{color:var(--navy);font-size:15px;margin-bottom:9px}
-    .delivery-card p{color:var(--muted);font-size:12px}
-    .contact-band{background:var(--navy);color:#fff;padding:40px 0;text-align:center}
-    .contact-band h2{font-family:Georgia,serif;font-size:28px;font-weight:normal;margin-bottom:7px}
-    .contact-band p{color:#e0e4e9;font-size:13px;margin-bottom:17px}
-    .contact-band .whatsapp-button{padding:11px 21px}
-    footer{background:#1d2838;color:#fff;padding:26px 0;text-align:center}
-    .footer-brand{display:flex;align-items:center;justify-content:center;gap:9px;font-family:Georgia,serif;font-size:19px;margin-bottom:4px}
-    .footer-logo{width:30px;height:38px;object-fit:contain}
-    footer p{color:#c4cbd4;font-size:11px}
-    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:17px;margin:14px 0;font-size:11px}
-    .cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100}
-    .cart-overlay.open{display:block}
-    .cart-panel{position:absolute;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;padding:21px;overflow-y:auto;box-shadow:-5px 0 25px rgba(0,0,0,.12)}
-    .cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px}
-    .cart-header h2{color:var(--navy);font-family:Georgia,serif;font-weight:normal}
-    .close-cart{border:none;background:transparent;font-size:26px;color:var(--muted)}
-    .cart-empty{color:var(--muted);text-align:center;padding:34px 5px;font-size:13px}
-    .cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
-    .cart-item h4{color:var(--navy);font-size:12px}.cart-item p{color:var(--muted);font-size:11px}
-    .quantity-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
-    .quantity-controls button{border:1px solid var(--border);background:#fff;border-radius:4px;width:25px;height:25px;color:var(--navy)}
-    .cart-total{display:flex;justify-content:space-between;padding:19px 0;font-weight:bold;color:var(--navy);font-size:13px}
-    .cart-note{color:var(--muted);font-size:10px;margin-bottom:14px}
-    .checkout-button{width:100%;background:var(--green);color:#fff;border:none;border-radius:5px;padding:13px;font-weight:bold;font-size:13px}
-    .checkout-button:disabled{opacity:.45;cursor:not-allowed}
-    @media(max-width:900px){nav{gap:12px;font-size:11px}.product-grid{grid-template-columns:repeat(3,1fr)}.category-grid{grid-template-columns:repeat(3,1fr)}.brand-name{font-size:21px}}
-    @media(max-width:650px){
-      .top-strip{font-size:10px}.header-inner{min-height:68px;gap:6px}.brand{gap:7px}
-      .brand-logo{width:39px;height:49px}.brand-name{font-size:17px;letter-spacing:.1px}
-      .brand-tagline{font-size:7px;letter-spacing:.55px;margin-top:4px}nav{display:none}
-      .header-actions{gap:5px}.cart-button{padding:7px 8px;font-size:10px}
-      .header-actions .whatsapp-button{display:none}.hero{padding:51px 0 56px}
-      .hero h1{font-size:34px}.hero p{font-size:13px}
-      .benefits{gap:4px;padding:17px 0}.benefit strong{font-size:10px}.benefit span{font-size:9px}
-      section.content-section{padding:41px 0}.section-heading h2{font-size:26px}
-      .category-grid{grid-template-columns:repeat(2,1fr);gap:9px}
-      .category-card{min-height:123px;padding:14px 7px}.category-card strong{font-size:11px}
-      .catalogue-tools{display:block}.search-box{width:100%}.filter-list{gap:6px}
-      .filter-button{padding:7px 9px;font-size:10px}.product-grid{grid-template-columns:repeat(2,1fr);gap:9px}
-      .product-image{height:140px}.product-info{padding:10px}.product-info h3{font-size:12px}
-      .product-description{font-size:10px}.product-price{font-size:13px}
-      .add-button{padding:7px 8px;font-size:9px}.product-quantity{width:58px;min-width:58px;padding:7px 3px;font-size:12px}
-      .delivery-grid{grid-template-columns:1fr}.contact-band h2{font-size:24px}.footer-brand{font-size:17px}
-    }
-    @media(max-width:360px){.brand-name{font-size:15px}.brand-tagline{font-size:6px}.brand-logo{width:34px;height:44px}.cart-button{padding:6px 7px}.hero h1{font-size:32px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#273449">
+<meta name="description" content="Discover chatpata favourites, speciality foods and carefully selected everyday essentials at Sughra's Mart. Serving Rawalpindi and Islamabad.">
+<title>Sughra's Mart | Everyday Essentials. Better Prices.</title>
+<style>
+:root{--navy:#273449;--navy-light:#35465f;--gold:#c9a86a;--gold-light:#e3c486;--cream:#fbf8f1;--white:#fff;--text:#263244;--muted:#6f7782;--border:#e9e5dc;--green:#218653;--shadow:0 8px 28px rgba(39,52,73,.08)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--text);line-height:1.6}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
+.top-strip{background:var(--navy);color:#fff;text-align:center;padding:7px 12px;font-size:12px;letter-spacing:.3px}header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;min-width:0;flex-shrink:0}.brand-logo{width:51px;height:62px;object-fit:contain;display:block}.brand-copy{display:flex;flex-direction:column;line-height:1.15}.brand-name{color:var(--navy);font-family:Georgia,serif;font-size:23px;font-weight:bold;letter-spacing:.4px;white-space:nowrap}.brand-tagline{color:#9a7b45;font-size:9px;letter-spacing:1.15px;text-transform:uppercase;margin-top:5px;white-space:nowrap}nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:600}nav a:hover,.footer-links a:hover{color:#a27e40}.header-actions{display:flex;align-items:center;gap:9px}.cart-button{border:1px solid var(--border);background:#fff;color:var(--navy);border-radius:30px;padding:9px 13px;font-weight:700;font-size:12px}.cart-count{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#fff;border-radius:50%;width:21px;height:21px;margin-left:4px;font-size:11px}.whatsapp-button{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:30px;padding:10px 15px;font-size:12px;font-weight:bold}
+.hero{background:radial-gradient(circle at 85% 20%,rgba(201,168,106,.18),transparent 30%),linear-gradient(120deg,#273449 0%,#35465f 65%,#47556a 100%);color:#fff;padding:72px 0 78px;overflow:hidden}.hero-content{max-width:720px}.eyebrow{color:var(--gold-light);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold;margin-bottom:15px}.hero h1{font-family:Georgia,serif;font-size:clamp(35px,5vw,55px);line-height:1.14;font-weight:normal;margin-bottom:17px;max-width:700px}.hero h1 span{color:var(--gold-light)}.hero p{max-width:540px;color:#e5e8ed;font-size:15px;margin-bottom:26px}.hero-buttons{display:flex;flex-wrap:wrap;gap:11px}.primary-button,.secondary-button{display:inline-block;border-radius:5px;padding:12px 21px;font-size:13px;font-weight:bold}.primary-button{background:var(--gold);color:#202b3b}.secondary-button{border:1px solid rgba(255,255,255,.65);color:#fff}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:24px 0;border-bottom:1px solid var(--border)}.benefit{text-align:center;padding:5px}.benefit strong{display:block;color:var(--navy);font-size:13px}.benefit span{color:var(--muted);font-size:11px}section.content-section{padding:56px 0}.section-heading{text-align:center;margin-bottom:29px}.section-heading small{display:block;color:#a27e40;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}.section-heading h2{color:var(--navy);font-family:Georgia,serif;font-size:30px;font-weight:normal}.section-heading p{color:var(--muted);font-size:13px;margin-top:7px}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.category-card{min-height:143px;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:18px 12px 15px;text-align:center;color:var(--navy);transition:.2s ease;display:flex;flex-direction:column;align-items:center;justify-content:center}.category-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow)}.category-number{display:block;color:#a27e40;font-family:Georgia,serif;font-size:25px;margin-bottom:7px}.category-card strong{display:block;font-size:12px;line-height:1.35}.category-view{color:#9a7b45;font-size:10px;font-weight:bold;margin-top:9px;letter-spacing:.3px}.category-view span{font-size:14px;margin-left:3px}
+.products-section{background:#fcfbf8}.catalogue-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:19px}.search-box{width:min(390px,100%)}.search-box input{width:100%;padding:12px 14px;border:1px solid var(--border);background:#fff;border-radius:5px;outline:none;font-size:13px}.search-box input:focus{border-color:var(--gold)}.filter-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}.filter-button{border:1px solid var(--border);background:#fff;color:var(--navy);padding:8px 12px;border-radius:25px;font-size:11px}.filter-button.active,.filter-button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product-card{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}.product-image{height:185px;background:#f3f1eb;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;border:0;width:100%}.product-image img{width:100%;height:100%;object-fit:contain;padding:10px}.image-placeholder{color:#a99b7d;font-family:Georgia,serif;font-size:15px}.product-info{padding:14px}.product-category{color:#a27e40;text-transform:uppercase;font-size:9px;letter-spacing:1px;font-weight:bold}.product-info h3{color:var(--navy);font-size:14px;margin:5px 0}.product-name-button{border:0;background:transparent;text-align:left;padding:0;color:inherit;font:inherit;cursor:pointer}.product-name-button:hover,.view-details:hover{color:#9a7b45}.product-description{color:var(--muted);font-size:11px;min-height:34px}.product-pack{color:var(--muted);font-size:10px;margin-top:7px}.view-details{display:inline-block;color:#9a7b45;font-size:10px;font-weight:bold;margin-top:5px;cursor:pointer;border:0;background:transparent;padding:0}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:11px}.product-price{color:var(--navy);font-size:16px;font-weight:bold}.add-button{background:var(--navy);color:#fff;border:none;border-radius:4px;padding:8px 10px;font-size:11px;font-weight:bold}.add-button:hover{background:#405574}.product-order-controls{display:flex;align-items:center;gap:7px;margin-top:12px}.product-quantity{width:70px;min-width:70px;padding:8px 5px;border:1px solid var(--border);border-radius:4px;color:var(--navy);background:#fff;font-size:13px;text-align:center}.product-order-controls .add-button{flex:1}.product-quantity:focus{outline:1px solid var(--gold);border-color:var(--gold)}.empty-catalogue{background:#fff;border:1px dashed #d8c9a9;border-radius:8px;padding:40px 18px;text-align:center;grid-column:1/-1}.empty-catalogue h3{color:var(--navy);font-family:Georgia,serif;font-size:22px;font-weight:normal;margin-bottom:7px}.empty-catalogue p{color:var(--muted);font-size:12px;max-width:430px;margin:auto}
+.about-section{background:var(--cream)}.about-copy{max-width:720px;margin:auto;text-align:center;color:var(--muted);font-size:13px}.about-copy strong{color:var(--navy)}.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:27px}.delivery-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:22px}.delivery-card h3{color:var(--navy);font-size:15px;margin-bottom:9px}.delivery-card p{color:var(--muted);font-size:12px}.contact-band{background:var(--navy);color:#fff;padding:40px 0;text-align:center}.contact-band h2{font-family:Georgia,serif;font-size:28px;font-weight:normal;margin-bottom:7px}.contact-band p{color:#e0e4e9;font-size:13px;margin-bottom:17px}.contact-band .whatsapp-button{padding:11px 21px}footer{background:#1d2838;color:#fff;padding:26px 0;text-align:center}.footer-brand{display:flex;align-items:center;justify-content:center;gap:9px;font-family:Georgia,serif;font-size:19px;margin-bottom:4px}.footer-logo{width:30px;height:38px;object-fit:contain}footer p{color:#c4cbd4;font-size:11px}.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:17px;margin:14px 0;font-size:11px}
+.product-detail-overlay{display:none;position:fixed;inset:0;background:rgba(18,27,40,.62);z-index:90;padding:18px;align-items:center;justify-content:center}.product-detail-overlay.open{display:flex}.product-detail-panel{position:relative;background:#fff;border-radius:10px;width:min(760px,100%);max-height:92vh;overflow-y:auto;box-shadow:0 15px 50px rgba(0,0,0,.2)}.product-detail-close{position:absolute;right:12px;top:10px;z-index:2;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:25px;color:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.12)}.product-detail-content{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:28px}.product-detail-image{min-height:300px;background:#f3f1eb;border-radius:7px;display:flex;align-items:center;justify-content:center}.product-detail-image img{width:100%;height:100%;max-height:390px;object-fit:contain;padding:14px}.product-detail-copy{padding:14px 4px}.product-detail-copy .product-category{display:block;margin:5px 0 9px}.product-detail-copy h2{font-family:Georgia,serif;color:var(--navy);font-size:25px;line-height:1.25;font-weight:normal;margin-bottom:10px}.product-detail-description{color:var(--muted);font-size:13px;margin-bottom:15px}.product-detail-copy h3{color:var(--navy);font-size:13px;margin:14px 0 6px}.product-detail-copy ol{padding-left:19px;color:var(--muted);font-size:12px}.product-detail-copy li{padding:3px 0}.product-detail-meta{color:var(--muted);font-size:12px;margin-top:12px}.product-detail-price{font-size:21px;font-weight:bold;color:var(--navy);margin:14px 0}.detail-order-controls{display:flex;align-items:center;gap:9px;margin-top:14px}.detail-order-controls input{width:75px;padding:10px 6px;text-align:center;border:1px solid var(--border);border-radius:4px}.detail-order-controls .add-button{padding:11px 15px;font-size:12px;flex:1}
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100}.cart-overlay.open{display:block}.cart-panel{position:absolute;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;padding:21px;overflow-y:auto;box-shadow:-5px 0 25px rgba(0,0,0,.12)}.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px}.cart-header h2{color:var(--navy);font-family:Georgia,serif;font-weight:normal}.close-cart{border:none;background:transparent;font-size:26px;color:var(--muted)}.cart-empty{color:var(--muted);text-align:center;padding:34px 5px;font-size:13px}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.cart-item h4{color:var(--navy);font-size:12px}.cart-item p{color:var(--muted);font-size:11px}.quantity-controls{display:flex;align-items:center;gap:8px;margin-top:7px}.quantity-controls button{border:1px solid var(--border);background:#fff;border-radius:4px;width:25px;height:25px;color:var(--navy)}.cart-total{display:flex;justify-content:space-between;padding:19px 0;font-weight:bold;color:var(--navy);font-size:13px}.cart-note{color:var(--muted);font-size:10px;margin-bottom:14px}.checkout-button{width:100%;background:var(--green);color:#fff;border:none;border-radius:5px;padding:13px;font-weight:bold;font-size:13px}.checkout-button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:900px){nav{gap:12px;font-size:11px}.product-grid{grid-template-columns:repeat(3,1fr)}.category-grid{grid-template-columns:repeat(3,1fr)}.brand-name{font-size:21px}}
+@media(max-width:650px){.top-strip{font-size:10px}.header-inner{min-height:68px;gap:6px}.brand{gap:7px}.brand-logo{width:39px;height:49px}.brand-name{font-size:17px;letter-spacing:.1px}.brand-tagline{font-size:7px;letter-spacing:.55px;margin-top:4px}nav{display:none}.header-actions{gap:5px}.cart-button{padding:7px 8px;font-size:10px}.header-actions .whatsapp-button{display:none}.hero{padding:51px 0 56px}.hero h1{font-size:34px}.hero p{font-size:13px}.benefits{gap:4px;padding:17px 0}.benefit strong{font-size:10px}.benefit span{font-size:9px}section.content-section{padding:41px 0}.section-heading h2{font-size:26px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{min-height:123px;padding:14px 7px}.category-card strong{font-size:11px}.catalogue-tools{display:block}.search-box{width:100%}.filter-list{gap:6px}.filter-button{padding:7px 9px;font-size:10px}.product-grid{grid-template-columns:repeat(2,1fr);gap:9px}.product-image{height:140px}.product-info{padding:10px}.product-info h3{font-size:12px}.product-detail-overlay{padding:10px}.product-detail-content{grid-template-columns:1fr;gap:12px;padding:18px}.product-detail-image{min-height:190px;height:210px}.product-detail-image img{max-height:210px}.product-detail-copy{padding:4px 2px}.product-detail-copy h2{font-size:22px}.product-description{font-size:10px}.product-price{font-size:13px}.add-button{padding:7px 8px;font-size:9px}.product-quantity{width:58px;min-width:58px;padding:7px 3px;font-size:12px}.delivery-grid{grid-template-columns:1fr}.contact-band h2{font-size:24px}.footer-brand{font-size:17px}}
+@media(max-width:360px){.brand-name{font-size:15px}.brand-tagline{font-size:6px}.brand-logo{width:34px;height:44px}.cart-button{padding:6px 7px}.hero h1{font-size:32px}}
+</style>
 </head>
 <body>
-  <div class="top-strip">Serving Rawalpindi &amp; Islamabad | Order conveniently on WhatsApp</div>
-  <header>
-    <div class="container header-inner">
-      <a href="#" class="brand" aria-label="Sughra's Mart home">
-        <img class="brand-logo" src="sughra-logo.png" alt="Sughra's Kitchen S logo">
-        <span class="brand-copy">
-          <span class="brand-name">SUGHRA'S MART</span>
-          <span class="brand-tagline">Everyday Essentials. Better Prices.</span>
-        </span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a>
-        <a href="#delivery">Delivery Info</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <button class="cart-button" onclick="openCart()">My Order <span class="cart-count" id="cartCount">0</span></button>
-        <a class="whatsapp-button" href="https://wa.me/923335513428" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="container"><div class="hero-content">
-        <div class="eyebrow">Welcome to Sughra's Mart</div>
-        <h1>Chatpata Favourites.<br><span>Everyday Essentials.</span></h1>
-        <p>Your favourite snacks, tasty masalas and everyday kitchen essentials, delivered to your doorstep.</p>
-        <div class="hero-buttons">
-          <a href="#products" class="primary-button">Shop Products</a>
-          <a href="#categories" class="secondary-button">Explore Categories</a>
-        </div>
-      </div></div>
-    </section>
-    <div class="container"><div class="benefits">
-      <div class="benefit"><strong>Carefully Selected</strong><span>Useful everyday finds</span></div>
-      <div class="benefit"><strong>Better-Value Shopping</strong><span>Prices worth checking</span></div>
-      <div class="benefit"><strong>Local Delivery</strong><span>Islamabad &amp; Rawalpindi</span></div>
-    </div></div>
-    <section class="content-section" id="categories">
-      <div class="container">
-        <div class="section-heading"><small>Find what you need</small><h2>Shop by Category</h2><p>A carefully chosen range for your kitchen and home.</p></div>
-        <div class="category-grid">
-          <a href="#products" class="category-card" onclick="selectCategory('chaat-snacks')"><span class="category-number">01</span><strong>Chaat, Snacks &amp; Namkeen</strong><span class="category-view">View products <span>→</span></span></a>
-          <a href="#products" class="category-card" onclick="selectCategory('masalas-chutneys')"><span class="category-number">02</span><strong>Masalas &amp; Chutneys</strong><span class="category-view">View products <span>→</span></span></a>
-          <a href="#products" class="category-card" onclick="selectCategory('frozen-food')"><span class="category-number">03</span><strong>Frozen Favourites</strong><span class="category-view">View products <span>→</span></span></a>
-          <a href="#products" class="category-card" onclick="selectCategory('kitchen-essentials')"><span class="category-number">04</span><strong>Kitchen &amp; Home Essentials</strong><span class="category-view">View products <span>→</span></span></a>
-          <a href="#products" class="category-card" onclick="selectCategory('grocery-drinks')"><span class="category-number">05</span><strong>Grocery &amp; Drinks</strong><span class="category-view">View products <span>→</span></span></a>
-        </div>
-      </div>
-    </section>
-    <section class="content-section products-section" id="products">
-      <div class="container">
-        <div class="section-heading"><small>Our selection</small><h2>Explore Our Products</h2><p>Browse available products and build your WhatsApp order.</p></div>
-        <div class="catalogue-tools"><div class="search-box"><input type="search" id="productSearch" placeholder="Search products..." oninput="renderProducts()" aria-label="Search products"></div></div>
-        <div class="filter-list" id="filterList">
-          <button class="filter-button active" onclick="selectCategory('all')">All Products</button>
-          <button class="filter-button" onclick="selectCategory('chaat-snacks')">Chaat, Snacks &amp; Namkeen</button>
-          <button class="filter-button" onclick="selectCategory('masalas-chutneys')">Masalas &amp; Chutneys</button>
-          <button class="filter-button" onclick="selectCategory('frozen-food')">Frozen Favourites</button>
-          <button class="filter-button" onclick="selectCategory('kitchen-essentials')">Kitchen &amp; Home</button>
-          <button class="filter-button" onclick="selectCategory('grocery-drinks')">Grocery &amp; Drinks</button>
-        </div>
-        <div class="product-grid" id="productGrid"></div>
-      </div>
-    </section>
-    <section class="content-section about-section">
-      <div class="container">
-        <div class="section-heading"><small>A little about us</small><h2>Shopping Made More Thoughtful</h2></div>
-        <div class="about-copy"><p>At <strong>Sughra's Mart</strong>, we believe everyday shopping should be simple and sensible. Instead of offering endless products, we focus on a selected range of food essentials, chatpata favourites and practical kitchen items. Our aim is to bring useful products and better-value finds closer to homes in Islamabad and Rawalpindi.</p></div>
-      </div>
-    </section>
-    <section class="content-section" id="delivery">
-      <div class="container">
-        <div class="section-heading"><small>Before you order</small><h2>Delivery &amp; Payment</h2><p>Simple arrangements, confirmed with you before dispatch.</p></div>
-        <div class="delivery-grid">
-          <div class="delivery-card"><h3>Delivery Area</h3><p>We currently deliver across Rawalpindi and Islamabad. Delivery charges are separate from product prices and will be confirmed with you before dispatch.</p></div>
-          <div class="delivery-card"><h3>Payment Options</h3><p>Cash on Delivery is available when your order is delivered through our own delivery arrangement. For Bykea, inDrive or other third-party courier services, advance payment is required before dispatch.</p></div>
-        </div>
-      </div>
-    </section>
-    <section class="contact-band" id="contact"><div class="container">
-      <h2>Need Help With Your Order?</h2><p>Contact us on WhatsApp to check availability, delivery charges or product details.</p>
-      <a class="whatsapp-button" href="https://wa.me/923335513428" target="_blank" rel="noopener">Chat With Us on WhatsApp</a>
-    </div></section>
-  </main>
-  <footer><div class="container">
-    <div class="footer-brand"><img class="footer-logo" src="sughra-logo.png" alt=""><span>SUGHRA'S MART</span></div>
-    <p>Everyday Essentials. Better Prices.</p>
-    <div class="footer-links"><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></div>
-    <p>© <span id="year"></span> Sughra's Mart. All rights reserved.</p>
-  </div></footer>
-  <div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
-    <div class="cart-panel">
-      <div class="cart-header"><h2>Your Order</h2><button class="close-cart" onclick="closeCart()" aria-label="Close order">&times;</button></div>
-      <div id="cartItems"></div>
-      <div class="cart-total"><span>Estimated Subtotal</span><span id="cartTotal">Rs. 0</span></div>
-      <p class="cart-note">Delivery charges are not included. Product availability, final total, delivery charges and payment method will be confirmed with you on WhatsApp.</p>
-      <button class="checkout-button" id="checkoutButton" onclick="sendWhatsAppOrder()" disabled>Send Order on WhatsApp</button>
-    </div>
-  </div>
-  <script>
-    // Product catalogue: add future confirmed products as new objects in this array.
-    const products = [
-      {
-        id: 1,
-        name: "Frozen Besan Bhallay – Pack of 12",
-        category: "frozen-food",
-        description: "Already-fried besan (gram flour) bhallay. Keep frozen.",
-        price: 250,
-        pack: "12 pieces",
-        image: "images/frozen-besan-bhallay-12pcs.jpg",
-        available: true
-      }
-    ];
-
-    const categoryNames = {
-      "chaat-snacks": "Chaat, Snacks & Namkeen",
-      "masalas-chutneys": "Masalas & Chutneys",
-      "frozen-food": "Frozen Favourites",
-      "kitchen-essentials": "Kitchen & Home Essentials",
-      "grocery-drinks": "Grocery & Drinks"
-    };
-
-    let activeCategory = "all";
-    let cart = [];
-
-    function formatPrice(price) {
-      return "Rs. " + Number(price).toLocaleString("en-PK");
-    }
-
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, function(char) {
-        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char];
-      });
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const search = document.getElementById("productSearch").value.trim().toLowerCase();
-
-      const filtered = products.filter(product => {
-        const matchesCategory = activeCategory === "all" || product.category === activeCategory;
-        const searchableText = [product.name, product.description, categoryNames[product.category] || ""].join(" ").toLowerCase();
-        return matchesCategory && searchableText.includes(search) && product.available !== false;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-catalogue"><h3>Our Product Selection Is Coming Soon</h3><p>We are carefully selecting products for Sughra's Mart. Please check back soon or contact us on WhatsApp for information.</p></div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(product => {
-        const imageHTML = product.image
-          ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" onerror="this.style.display='none'">`
-          : `<span class="image-placeholder">Sughra's Mart</span>`;
-
-        return `
-          <article class="product-card">
-            <div class="product-image">${imageHTML}</div>
-            <div class="product-info">
-              <span class="product-category">${escapeHTML(categoryNames[product.category] || "Product")}</span>
-              <h3>${escapeHTML(product.name)}</h3>
-              <p class="product-description">${escapeHTML(product.description || "")}</p>
-              <p class="product-pack">${escapeHTML(product.pack || "")}</p>
-              <div class="product-bottom"><span class="product-price">${formatPrice(product.price)}</span></div>
-              <div class="product-order-controls">
-                <input class="product-quantity" id="quantity-${Number(product.id)}" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Quantity for ${escapeHTML(product.name)}">
-                <button class="add-button" onclick="addToCart(${Number(product.id)}, document.getElementById('quantity-${Number(product.id)}').value)">Add to Order</button>
-              </div>
-            </div>
-          </article>`;
-      }).join("");
-    }
-
-    function selectCategory(category) {
-      activeCategory = category;
-      document.querySelectorAll(".filter-button").forEach(button => {
-        button.classList.remove("active");
-        if (button.getAttribute("onclick") === `selectCategory('${category}')`) button.classList.add("active");
-      });
-      renderProducts();
-    }
-
-    function addToCart(productId, requestedQuantity = 1) {
-      const product = products.find(item => item.id === productId);
-      if (!product || product.available === false) return;
-
-      const quantity = Number(requestedQuantity);
-      if (!Number.isInteger(quantity) || quantity < 1) {
-        alert("Please enter a whole-number quantity of 1 or more.");
-        return;
-      }
-
-      const existing = cart.find(item => item.id === productId);
-      if (existing) {
-        existing.quantity += quantity;
-      } else {
-        cart.push({
-          id: product.id,
-          name: product.name,
-          price: Number(product.price),
-          pack: product.pack || "",
-          quantity: quantity
-        });
-      }
-      updateCart();
-      openCart();
-    }
-
-    function changeQuantity(productId, change) {
-      const item = cart.find(item => item.id === productId);
-      if (!item) return;
-      item.quantity += change;
-      if (item.quantity <= 0) cart = cart.filter(item => item.id !== productId);
-      updateCart();
-    }
-
-    function updateCart() {
-      const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
-      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      document.getElementById("cartCount").textContent = totalQuantity;
-      document.getElementById("cartTotal").textContent = formatPrice(total);
-
-      const cartItems = document.getElementById("cartItems");
-      const checkoutButton = document.getElementById("checkoutButton");
-      checkoutButton.disabled = cart.length === 0;
-
-      if (cart.length === 0) {
-        cartItems.innerHTML = `<div class="cart-empty">Your order list is empty.<br>Explore our products to get started.</div>`;
-        return;
-      }
-
-      cartItems.innerHTML = cart.map(item => `
-        <div class="cart-item">
-          <div>
-            <h4>${escapeHTML(item.name)}</h4>
-            <p>${escapeHTML(item.pack)} · ${formatPrice(item.price)}</p>
-            <div class="quantity-controls">
-              <button onclick="changeQuantity(${Number(item.id)}, -1)" aria-label="Decrease quantity">−</button>
-              <span>${item.quantity}</span>
-              <button onclick="changeQuantity(${Number(item.id)}, 1)" aria-label="Increase quantity">+</button>
-            </div>
-          </div>
-          <strong>${formatPrice(item.price * item.quantity)}</strong>
-        </div>`).join("");
-    }
-
-    function openCart() {
-      document.getElementById("cartOverlay").classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeCart() {
-      document.getElementById("cartOverlay").classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    function overlayClick(event) {
-      if (event.target.id === "cartOverlay") closeCart();
-    }
-
-    function sendWhatsAppOrder() {
-      if (cart.length === 0) return;
-      const lines = cart.map(item => `${item.name} (${item.pack}) x ${item.quantity} = ${formatPrice(item.price * item.quantity)}`);
-      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      const message = [
-        "Assalam-o-Alaikum Sughra's Mart!",
-        "",
-        "I would like to place an order:",
-        "",
-        ...lines,
-        "",
-        `Estimated product subtotal: ${formatPrice(total)}`,
-        "",
-        "Please confirm product availability, delivery charges,",
-        "final total and available payment/delivery arrangements.",
-        "",
-        "Thank you."
-      ].join("\n");
-      window.open("https://wa.me/923335513428?text=" + encodeURIComponent(message), "_blank");
-    }
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    renderProducts();
-    updateCart();
-  </script>
+<div class="top-strip">Serving Rawalpindi &amp; Islamabad | Order conveniently on WhatsApp</div>
+<header><div class="container header-inner">
+<a href="#" class="brand" aria-label="Sughra's Mart home"><img class="brand-logo" src="sughra-logo.png" alt="Sughra's Kitchen S logo"><span class="brand-copy"><span class="brand-name">SUGHRA'S MART</span><span class="brand-tagline">Everyday Essentials. Better Prices.</span></span></a>
+<nav aria-label="Main navigation"><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#delivery">Delivery Info</a><a href="#contact">Contact</a></nav>
+<div class="header-actions"><button class="cart-button" onclick="openCart()">My Order <span class="cart-count" id="cartCount">0</span></button><a class="whatsapp-button" href="https://wa.me/923335513428" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="container"><div class="hero-content"><div class="eyebrow">Welcome to Sughra's Mart</div><h1>Chatpata Favourites.<br><span>Everyday Essentials.</span></h1><p>Your favourite snacks, tasty masalas and everyday kitchen essentials, delivered to your doorstep.</p><div class="hero-buttons"><a href="#products" class="primary-button">Shop Products</a><a href="#categories" class="secondary-button">Explore Categories</a></div></div></div></section>
+<div class="container"><div class="benefits"><div class="benefit"><strong>Carefully Selected</strong><span>Useful everyday finds</span></div><div class="benefit"><strong>Better-Value Shopping</strong><span>Prices worth checking</span></div><div class="benefit"><strong>Local Delivery</strong><span>Islamabad &amp; Rawalpindi</span></div></div></div>
+<section class="content-section" id="categories"><div class="container"><div class="section-heading"><small>Find what you need</small><h2>Shop by Category</h2><p>A carefully chosen range for your kitchen and home.</p></div><div class="category-grid">
+<a href="#products" class="category-card" onclick="selectCategory('chaat-snacks')"><span class="category-number">01</span><strong>Chaat, Snacks &amp; Namkeen</strong><span class="category-view">View products <span>→</span></span></a>
+<a href="#products" class="category-card" onclick="selectCategory('masalas-chutneys')"><span class="category-number">02</span><strong>Masalas &amp; Chutneys</strong><span class="category-view">View products <span>→</span></span></a>
+<a href="#products" class="category-card" onclick="selectCategory('frozen-food')"><span class="category-number">03</span><strong>Frozen Favourites</strong><span class="category-view">View products <span>→</span></span></a>
+<a href="#products" class="category-card" onclick="selectCategory('kitchen-essentials')"><span class="category-number">04</span><strong>Kitchen &amp; Home Essentials</strong><span class="category-view">View products <span>→</span></span></a>
+<a href="#products" class="category-card" onclick="selectCategory('grocery-drinks')"><span class="category-number">05</span><strong>Grocery &amp; Drinks</strong><span class="category-view">View products <span>→</span></span></a>
+</div></div></section>
+<section class="content-section products-section" id="products"><div class="container"><div class="section-heading"><small>Our selection</small><h2>Explore Our Products</h2><p>Browse available products and build your WhatsApp order.</p></div><div class="catalogue-tools"><div class="search-box"><input type="search" id="productSearch" placeholder="Search products..." oninput="renderProducts()" aria-label="Search products"></div></div><div class="filter-list" id="filterList">
+<button class="filter-button active" onclick="selectCategory('all')">All Products</button><button class="filter-button" onclick="selectCategory('chaat-snacks')">Chaat, Snacks &amp; Namkeen</button><button class="filter-button" onclick="selectCategory('masalas-chutneys')">Masalas &amp; Chutneys</button><button class="filter-button" onclick="selectCategory('frozen-food')">Frozen Favourites</button><button class="filter-button" onclick="selectCategory('kitchen-essentials')">Kitchen &amp; Home</button><button class="filter-button" onclick="selectCategory('grocery-drinks')">Grocery &amp; Drinks</button></div><div class="product-grid" id="productGrid"></div></div></section>
+<section class="content-section about-section"><div class="container"><div class="section-heading"><small>A little about us</small><h2>Shopping Made More Thoughtful</h2></div><div class="about-copy"><p>At <strong>Sughra's Mart</strong>, we believe everyday shopping should be simple and sensible. Instead of offering endless products, we focus on a selected range of food essentials, chatpata favourites and practical kitchen items. Our aim is to bring useful products and better-value finds closer to homes in Islamabad and Rawalpindi.</p></div></div></section>
+<section class="content-section" id="delivery"><div class="container"><div class="section-heading"><small>Before you order</small><h2>Delivery &amp; Payment</h2><p>Simple arrangements, confirmed with you before dispatch.</p></div><div class="delivery-grid"><div class="delivery-card"><h3>Delivery Area</h3><p>We currently deliver across Rawalpindi and Islamabad. Delivery charges are separate from product prices and will be confirmed with you before dispatch.</p></div><div class="delivery-card"><h3>Payment Options</h3><p>Cash on Delivery is available when your order is delivered through our own delivery arrangement. For Bykea, inDrive or other third-party courier services, advance payment is required before dispatch.</p></div></div></div></section>
+<section class="contact-band" id="contact"><div class="container"><h2>Need Help With Your Order?</h2><p>Contact us on WhatsApp to check availability, delivery charges or product details.</p><a class="whatsapp-button" href="https://wa.me/923335513428" target="_blank" rel="noopener">Chat With Us on WhatsApp</a></div></section>
+</main>
+<footer><div class="container"><div class="footer-brand"><img class="footer-logo" src="sughra-logo.png" alt=""><span>SUGHRA'S MART</span></div><p>Everyday Essentials. Better Prices.</p><div class="footer-links"><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></div><p>© <span id="year"></span> Sughra's Mart. All rights reserved.</p></div></footer>
+<div class="product-detail-overlay" id="productDetailOverlay" onclick="productDetailOverlayClick(event)" aria-hidden="true"><div class="product-detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailProductName"><button class="product-detail-close" onclick="closeProductDetails()" aria-label="Close product details">&times;</button><div id="productDetailContent"></div></div></div>
+<div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)"><div class="cart-panel"><div class="cart-header"><h2>Your Order</h2><button class="close-cart" onclick="closeCart()" aria-label="Close order">&times;</button></div><div id="cartItems"></div><div class="cart-total"><span>Estimated Subtotal</span><span id="cartTotal">Rs. 0</span></div><p class="cart-note">Delivery charges are not included. Product availability, final total, delivery charges and payment method will be confirmed with you on WhatsApp.</p><button class="checkout-button" id="checkoutButton" onclick="sendWhatsAppOrder()" disabled>Send Order on WhatsApp</button></div></div>
+<script>
+const products=[{id:1,name:"Frozen Besan Bhallay – Pack of 12",category:"frozen-food",description:"Already-fried besan (gram flour) bhallay. Soak in lukewarm water until soft, gently squeeze out excess water, and add to yoghurt or chaat. Keep frozen.",fullDescription:"Already-fried besan (gram flour) bhallay, conveniently prepared and frozen for your chaat cravings. Simply soak in lukewarm water until soft, gently squeeze out the excess water, and they are ready to use.",preparation:["Remove the required bhallay from the freezer.","Place them in lukewarm water until they become soft.","Gently press between your palms to remove excess water.","Add to whisked yoghurt and finish with your favourite chutneys and chaat masala."],storage:"Keep frozen",price:250,pack:"12 pieces",image:"images/frozen-besan-bhallay-12pcs.jpg",available:true}];
+const categoryNames={"chaat-snacks":"Chaat, Snacks & Namkeen","masalas-chutneys":"Masalas & Chutneys","frozen-food":"Frozen Favourites","kitchen-essentials":"Kitchen & Home Essentials","grocery-drinks":"Grocery & Drinks"};
+let activeCategory="all",cart=[];
+function formatPrice(price){return "Rs. "+Number(price).toLocaleString("en-PK")}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]))}
+function renderProducts(){const grid=document.getElementById("productGrid"),search=document.getElementById("productSearch").value.trim().toLowerCase();const filtered=products.filter(product=>{const matchesCategory=activeCategory==="all"||product.category===activeCategory;const searchableText=[product.name,product.description,categoryNames[product.category]||""].join(" ").toLowerCase();return matchesCategory&&searchableText.includes(search)&&product.available!==false});if(!filtered.length){grid.innerHTML=`<div class="empty-catalogue"><h3>Our Product Selection Is Coming Soon</h3><p>We are carefully selecting products for Sughra's Mart. Please check back soon or contact us on WhatsApp for information.</p></div>`;return}grid.innerHTML=filtered.map(product=>{const imageHTML=product.image?`<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" onerror="this.style.display='none'">`:`<span class="image-placeholder">Sughra's Mart</span>`;return `<article class="product-card"><button class="product-image" type="button" onclick="openProductDetails(${Number(product.id)})" aria-label="View details for ${escapeHTML(product.name)}">${imageHTML}</button><div class="product-info"><span class="product-category">${escapeHTML(categoryNames[product.category]||"Product")}</span><h3><button class="product-name-button" type="button" onclick="openProductDetails(${Number(product.id)})">${escapeHTML(product.name)}</button></h3><p class="product-description">${escapeHTML(product.description||"")}</p><p class="product-pack">${escapeHTML(product.pack||"")}</p><button class="view-details" type="button" onclick="openProductDetails(${Number(product.id)})">View product details</button><div class="product-bottom"><span class="product-price">${formatPrice(product.price)}</span></div><div class="product-order-controls"><input class="product-quantity" id="quantity-${Number(product.id)}" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Quantity for ${escapeHTML(product.name)}"><button class="add-button" onclick="addToCart(${Number(product.id)},document.getElementById('quantity-${Number(product.id)}').value)">Add to Order</button></div></div></article>`}).join("")}
+function openProductDetails(productId){const product=products.find(item=>item.id===productId);if(!product)return;const imageHTML=product.image?`<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" onerror="this.style.display='none'">`:`<span class="image-placeholder">Sughra's Mart</span>`;const preparationHTML=Array.isArray(product.preparation)&&product.preparation.length?`<h3>How to prepare</h3><ol>${product.preparation.map(step=>`<li>${escapeHTML(step)}</li>`).join("")}</ol>`:"";document.getElementById("productDetailContent").innerHTML=`<div class="product-detail-content"><div class="product-detail-image">${imageHTML}</div><div class="product-detail-copy"><span class="product-category">${escapeHTML(categoryNames[product.category]||"Product")}</span><h2 id="detailProductName">${escapeHTML(product.name)}</h2><p class="product-detail-description">${escapeHTML(product.fullDescription||product.description||"")}</p>${preparationHTML}<p class="product-detail-meta"><strong>Pack:</strong> ${escapeHTML(product.pack||"—")}<br><strong>Storage:</strong> ${escapeHTML(product.storage||"See product packaging")}</p><div class="product-detail-price">${formatPrice(product.price)}</div><div class="detail-order-controls"><input id="detailQuantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Quantity"><button class="add-button" onclick="addDetailToCart(${Number(product.id)})">Add to Order</button></div></div></div>`;const overlay=document.getElementById("productDetailOverlay");overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function closeProductDetails(){const overlay=document.getElementById("productDetailOverlay");overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function productDetailOverlayClick(event){if(event.target.id==="productDetailOverlay")closeProductDetails()}
+function addDetailToCart(productId){const quantity=document.getElementById("detailQuantity").value;closeProductDetails();addToCart(productId,quantity)}
+function selectCategory(category){activeCategory=category;document.querySelectorAll(".filter-button").forEach(button=>{button.classList.remove("active");if(button.getAttribute("onclick")===`selectCategory('${category}')`)button.classList.add("active")});renderProducts()}
+function addToCart(productId,requestedQuantity=1){const product=products.find(item=>item.id===productId);if(!product||product.available===false)return;const quantity=Number(requestedQuantity);if(!Number.isInteger(quantity)||quantity<1){alert("Please enter a whole-number quantity of 1 or more.");return}const existing=cart.find(item=>item.id===productId);if(existing){existing.quantity+=quantity}else{cart.push({id:product.id,name:product.name,price:Number(product.price),pack:product.pack||"",quantity})}updateCart();openCart()}
+function changeQuantity(productId,change){const item=cart.find(item=>item.id===productId);if(!item)return;item.quantity+=change;if(item.quantity<=0)cart=cart.filter(item=>item.id!==productId);updateCart()}
+function updateCart(){const totalQuantity=cart.reduce((sum,item)=>sum+item.quantity,0),total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);document.getElementById("cartCount").textContent=totalQuantity;document.getElementById("cartTotal").textContent=formatPrice(total);const cartItems=document.getElementById("cartItems"),checkoutButton=document.getElementById("checkoutButton");checkoutButton.disabled=cart.length===0;if(!cart.length){cartItems.innerHTML=`<div class="cart-empty">Your order list is empty.<br>Explore our products to get started.</div>`;return}cartItems.innerHTML=cart.map(item=>`<div class="cart-item"><div><h4>${escapeHTML(item.name)}</h4><p>${escapeHTML(item.pack)} · ${formatPrice(item.price)}</p><div class="quantity-controls"><button onclick="changeQuantity(${Number(item.id)},-1)" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button onclick="changeQuantity(${Number(item.id)},1)" aria-label="Increase quantity">+</button></div></div><strong>${formatPrice(item.price*item.quantity)}</strong></div>`).join("")}
+function openCart(){document.getElementById("cartOverlay").classList.add("open");document.body.style.overflow="hidden"}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("open");document.body.style.overflow=""}
+function overlayClick(event){if(event.target.id==="cartOverlay")closeCart()}
+function sendWhatsAppOrder(){if(!cart.length)return;const lines=cart.map(item=>`${item.name} (${item.pack}) x ${item.quantity} = ${formatPrice(item.price*item.quantity)}`),total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);const message=["Assalam-o-Alaikum Sughra's Mart!","","I would like to place an order:","",...lines,"",`Estimated product subtotal: ${formatPrice(total)}`,"","Please confirm product availability, delivery charges,","final total and available payment/delivery arrangements.","","Thank you."].join("\n");window.open("https://wa.me/923335513428?text="+encodeURIComponent(message),"_blank")}
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeProductDetails();closeCart()}});
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
 </body>
 </html>
