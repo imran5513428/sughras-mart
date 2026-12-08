@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174C3C">
+<meta name="theme-color" content="#A64B35">
 <meta name="description" content="Discover chatpata favourites, speciality foods and carefully selected everyday essentials at Sughra's Mart. Serving Rawalpindi and Islamabad.">
 <title>Sughra's Mart | Everyday Essentials. Better Prices.</title>
 
@@ -12,6 +12,9 @@
 :root{
   --navy:#174C3C;
   --navy-light:#28644F;
+  --terracotta:#A64B35;
+  --clay:#B65E43;
+  --terracotta-soft:#F6E9E3;
   --gold:#F2A93B;
   --gold-light:#FFD078;
   --cream:#FFF9EF;
@@ -33,7 +36,7 @@ a{color:inherit;text-decoration:none}
 
 /* Announcement strip */
 .top-strip{
-  background:var(--navy);
+  background:var(--terracotta);
   color:#fff;
   text-align:center;
   padding:8px 12px;
@@ -79,21 +82,34 @@ header{
   white-space:nowrap;
 }
 .brand-tagline{
-  color:#B87816;
+  color:var(--terracotta);
   font-size:9px;
   letter-spacing:1.15px;
   text-transform:uppercase;
   margin-top:5px;
   white-space:nowrap;
 }
+
+/* Terracotta navigation menu */
 nav{
   display:flex;
   align-items:center;
-  gap:22px;
-  font-size:13px;
+  gap:19px;
+  background:var(--terracotta);
+  padding:10px 15px;
+  border-radius:5px;
+  font-size:12px;
   font-weight:600;
 }
-nav a:hover,.footer-links a:hover{color:#B87816}
+nav a{
+  color:#fff;
+  transition:color .2s ease;
+}
+nav a:hover{
+  color:var(--gold-light);
+}
+.footer-links a:hover{color:var(--gold-light)}
+
 .header-actions{display:flex;align-items:center;gap:9px}
 .cart-button{
   border:1px solid var(--border);
@@ -192,7 +208,7 @@ section.content-section{padding:56px 0}
 .section-heading{text-align:center;margin-bottom:29px}
 .section-heading small{
   display:block;
-  color:#B87816;
+  color:var(--terracotta);
   font-size:10px;
   font-weight:bold;
   letter-spacing:2px;
@@ -228,20 +244,20 @@ section.content-section{padding:56px 0}
   justify-content:center;
 }
 .category-card:hover{
-  border-color:var(--gold);
+  border-color:var(--terracotta);
   transform:translateY(-3px);
   box-shadow:var(--shadow);
 }
 .category-number{
   display:block;
-  color:#B87816;
+  color:var(--terracotta);
   font-family:Georgia,serif;
   font-size:25px;
   margin-bottom:7px;
 }
 .category-card strong{display:block;font-size:12px;line-height:1.35}
 .category-view{
-  color:#B87816;
+  color:var(--terracotta);
   font-size:10px;
   font-weight:bold;
   margin-top:9px;
@@ -268,7 +284,7 @@ section.content-section{padding:56px 0}
   outline:none;
   font-size:13px;
 }
-.search-box input:focus{border-color:var(--gold)}
+.search-box input:focus{border-color:var(--terracotta)}
 .filter-list{
   display:flex;
   gap:8px;
@@ -328,7 +344,7 @@ section.content-section{padding:56px 0}
 }
 .product-info{padding:14px}
 .product-category{
-  color:#B87816;
+  color:var(--terracotta);
   text-transform:uppercase;
   font-size:9px;
   letter-spacing:1px;
@@ -344,12 +360,12 @@ section.content-section{padding:56px 0}
   font:inherit;
   cursor:pointer;
 }
-.product-name-button:hover,.view-details:hover{color:#B87816}
+.product-name-button:hover,.view-details:hover{color:var(--terracotta)}
 .product-description{color:var(--muted);font-size:11px;min-height:34px}
 .product-pack{color:var(--muted);font-size:10px;margin-top:7px}
 .view-details{
   display:inline-block;
-  color:#B87816;
+  color:var(--terracotta);
   font-size:10px;
   font-weight:bold;
   margin-top:5px;
@@ -395,8 +411,8 @@ section.content-section{padding:56px 0}
 }
 .product-order-controls .add-button{flex:1}
 .product-quantity:focus,.variant-select:focus{
-  outline:1px solid var(--gold);
-  border-color:var(--gold);
+  outline:1px solid var(--terracotta);
+  border-color:var(--terracotta);
 }
 .variant-select{
   width:100%;
@@ -430,8 +446,10 @@ section.content-section{padding:56px 0}
   margin:auto;
 }
 
-/* About */
-.about-section{background:var(--cream)}
+/* About - soft terracotta background */
+.about-section{
+  background:var(--terracotta-soft);
+}
 .about-copy{
   max-width:720px;
   margin:auto;
@@ -666,7 +684,7 @@ footer p{color:#D5E2D9;font-size:11px}
 
 /* Responsive layout */
 @media(max-width:900px){
-  nav{gap:12px;font-size:11px}
+  nav{gap:10px;padding:9px 10px;font-size:10px}
   .product-grid{grid-template-columns:repeat(3,1fr)}
   .category-grid{grid-template-columns:repeat(3,1fr)}
   .brand-name{font-size:21px}
