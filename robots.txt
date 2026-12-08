@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sughras-mart.pages.dev/sitemap.xml
