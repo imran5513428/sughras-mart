@@ -7,6 +7,7 @@
 <meta name="description" content="Shop chatpata favourites, speciality foods and everyday essentials at Sughra's Mart. Based in Rawalpindi and delivering across Rawalpindi and Islamabad. Order conveniently on WhatsApp.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://sughras-mart.pages.dev/">
+<link rel="icon" href="sughra-logo.png" type="image/png">
 <meta name="google-site-verification" content="87h53LJ1yKtLyXzHXbbVCYf5FLlrOtnEr8zPVq1ZjCs">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sughra's Mart | Online Grocery & Specialty Foods in Rawalpindi & Islamabad">
@@ -46,6 +47,42 @@ gtag('config', 'G-JFWY5BZYKF');
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "Frozen Besan Bhallay – Pack of 12",
+      "description": "Already-fried besan (gram flour) bhallay, conveniently prepared and frozen. Soak in lukewarm water until soft before use.",
+      "image": "https://sughras-mart.pages.dev/images/frozen-besan-bhallay-12pcs.jpg",
+      "offers": {"@type": "Offer", "priceCurrency": "PKR", "price": "250", "availability": "https://schema.org/InStock", "url": "https://sughras-mart.pages.dev/#products"}
+    },
+    {
+      "@type": "Product",
+      "name": "Dahi Pakoriyan",
+      "description": "Dry, ready-to-soak pakoriyan for preparing dahi pakoriyan and chaat at home.",
+      "image": "https://sughras-mart.pages.dev/images/dahi-pakoriyan.jpg",
+      "offers": {"@type": "AggregateOffer", "priceCurrency": "PKR", "lowPrice": "160", "highPrice": "640", "offerCount": "3", "availability": "https://schema.org/InStock", "url": "https://sughras-mart.pages.dev/#products"}
+    },
+    {
+      "@type": "Product",
+      "name": "Dahi Boondi",
+      "description": "Ready-to-soak boondi for preparing dahi boondi and chaat at home.",
+      "image": "https://sughras-mart.pages.dev/images/dahi-boondi.jpg",
+      "offers": {"@type": "AggregateOffer", "priceCurrency": "PKR", "lowPrice": "160", "highPrice": "640", "offerCount": "3", "availability": "https://schema.org/InStock", "url": "https://sughras-mart.pages.dev/#products"}
+    },
+    {
+      "@type": "Product",
+      "name": "Mustard Oil (Sarson Ka Tail)",
+      "description": "Good-quality pure mustard oil with its familiar aroma and distinctive character.",
+      "image": "https://sughras-mart.pages.dev/images/sarson-ka-tail.jpg",
+      "offers": {"@type": "AggregateOffer", "priceCurrency": "PKR", "lowPrice": "380", "highPrice": "750", "offerCount": "2", "availability": "https://schema.org/InStock", "url": "https://sughras-mart.pages.dev/#products"}
+    }
+  ]
+}
+</script>
+
 <style>
 :root{
   --green:#174C3C;--green2:#28644F;--terracotta:#A64B35;--clay:#B65E43;
@@ -69,7 +106,7 @@ header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top
 nav{display:flex;align-items:center;gap:19px;background:var(--terracotta);padding:10px 15px;border-radius:5px;font-size:12px;font-weight:600}
 nav a{color:#fff;transition:color .2s}nav a:hover,.footer-links a:hover{color:var(--gold-light)}
 .header-actions{display:flex;align-items:center;gap:9px}
-.cart-button{border:1px solid var(--border);background:#fff;color:var(--green);border-radius:30px;padding:9px 13px;font-weight:700;font-size:12px}
+.cart-button{border:1px solid var(--border);background:#fff;color:var(--green);border-radius:30px;padding:9px 13px;font-weight:700;font-size:12px;min-height:44px}
 .cart-count{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--text);border-radius:50%;width:21px;height:21px;margin-left:4px;font-size:11px}
 .whatsapp-button{display:inline-block;background:var(--whatsapp);color:#fff;border:0;border-radius:30px;padding:10px 15px;font-size:12px;font-weight:bold}
 .hero{background:radial-gradient(circle at 85% 18%,rgba(242,169,59,.28),transparent 32%),radial-gradient(circle at 12% 80%,rgba(255,255,255,.06),transparent 40%),linear-gradient(125deg,#143d31 0%,#174C3C 35%,#28644F 70%,#34745B 100%);color:#fff;padding:72px 0 78px;overflow:hidden}
@@ -79,8 +116,8 @@ nav a{color:#fff;transition:color .2s}nav a:hover,.footer-links a:hover{color:va
 .hero-buttons{display:flex;flex-wrap:wrap;gap:11px}
 .primary-button,.secondary-button{display:inline-block;border-radius:5px;padding:12px 21px;font-size:13px;font-weight:bold}
 .primary-button{background:var(--gold);color:var(--text)}.secondary-button{border:1px solid rgba(255,255,255,.65);color:#fff}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:24px 0;border-bottom:1px solid var(--border)}
-.benefit{text-align:center;padding:5px}.benefit strong{display:block;color:var(--green);font-size:13px}.benefit span{color:var(--muted);font-size:11px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:24px 0;border-bottom:1px solid var(--border);align-items:center}
+.benefit{text-align:center;padding:5px;display:flex;flex-direction:column;justify-content:center;height:100%}.benefit strong{display:block;color:var(--green);font-size:13px}.benefit span{color:var(--muted);font-size:11px}
 section.content-section{padding:56px 0}.section-heading{text-align:center;margin-bottom:29px}
 .section-heading small{display:block;color:var(--terracotta);font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
 .section-heading h2{color:var(--green);font-family:Georgia,serif;font-size:30px;font-weight:normal}
@@ -100,7 +137,7 @@ section.content-section{padding:56px 0}.section-heading{text-align:center;margin
 .search-box{width:min(390px,100%)}.search-box input{width:100%;padding:12px 14px;border:1px solid var(--border);background:#fff;border-radius:5px;outline:none;font-size:13px}
 .search-box input:focus{border-color:var(--terracotta)}
 .filter-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}
-.filter-button{border:1px solid var(--border);background:#fff;color:var(--green);padding:8px 12px;border-radius:25px;font-size:11px}
+.filter-button{border:1px solid var(--border);background:#fff;color:var(--green);padding:8px 12px;border-radius:25px;font-size:11px;min-height:44px}
 .filter-button.active,.filter-button:hover{background:var(--green);color:#fff;border-color:var(--green)}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .product-card{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
@@ -115,9 +152,9 @@ section.content-section{padding:56px 0}.section-heading{text-align:center;margin
 .product-description{color:var(--muted);font-size:11px;min-height:34px}
 .product-pack{color:var(--muted);font-size:10px;margin-top:7px}
 .view-details{display:inline-block;color:var(--terracotta);font-size:10px;font-weight:bold;margin-top:5px;cursor:pointer;border:0;background:transparent;padding:0}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:11px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:auto;padding-top:11px}
 .product-price{color:var(--green);font-size:16px;font-weight:bold}
-.add-button{background:var(--green);color:#fff;border:0;border-radius:4px;padding:8px 10px;font-size:11px;font-weight:bold}
+.add-button{background:var(--green);color:#fff;border:0;border-radius:4px;padding:8px 10px;font-size:11px;font-weight:bold;min-height:44px}
 .add-button:hover{background:var(--green2)}
 .product-order-controls{display:flex;align-items:center;gap:7px;margin-top:12px}
 .product-quantity{width:70px;min-width:70px;padding:8px 5px;border:1px solid var(--border);border-radius:4px;color:var(--green);background:#fff;font-size:13px;text-align:center}
