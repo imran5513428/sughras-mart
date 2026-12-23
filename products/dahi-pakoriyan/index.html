@@ -112,16 +112,19 @@ footer a{color:#FFD078}
 .cart-empty{color:var(--muted);text-align:center;padding:34px 5px;font-size:13px}
 .cart-empty a{color:var(--terra);font-weight:bold}
 .cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item img{width:52px;height:52px;object-fit:contain;background:#F1F5EC;border-radius:6px;flex-shrink:0}
 .cart-item-main{flex:1;display:flex;justify-content:space-between;gap:10px}
 .cart-item h4{color:var(--green);font-size:12px}
 .cart-item p{color:var(--muted);font-size:11px}
 .quantity-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
 .quantity-controls button{border:1px solid var(--border);background:#fff;border-radius:4px;width:25px;height:25px;color:var(--green)}
+.remove-item{border:0;background:transparent;color:var(--terra);font-size:11px;font-weight:bold;margin-top:7px}
 .cart-total{display:flex;justify-content:space-between;padding:19px 0;font-weight:bold;color:var(--green);font-size:13px}
 .cart-note{color:var(--muted);font-size:10px;margin-bottom:14px}
 .checkout-button{width:100%;background:var(--wa);color:#fff;border:0;border-radius:5px;padding:13px;font-weight:bold;font-size:13px;min-height:44px}
 .checkout-button:disabled{opacity:.45;cursor:not-allowed}
-.continue-shopping{display:block;text-align:center;margin-top:12px;color:var(--green);font-size:12px;font-weight:bold}
+.continue-shopping{display:block;text-align:center;margin-top:12px;padding:12px;border:1px solid var(--green);border-radius:5px;color:var(--green);font-size:13px;font-weight:bold}
+.continue-shopping:hover{background:var(--green);color:#fff}
 @media(max-width:680px){.header-inner{min-height:65px}.brand{font-size:18px}.brand img{width:34px;height:43px}main{padding-top:25px}.product-layout{grid-template-columns:1fr;gap:22px}.product-photo{min-height:250px;height:270px}.product-photo img{max-height:250px}h1{font-size:32px}.home-link{display:none}.order-controls{gap:7px}.order-controls input{width:62px;min-width:62px;padding:9px 5px}}
 </style>
 </head>
@@ -213,11 +216,13 @@ function renderCart(){
     return;
   }
   cartItems.innerHTML=cart.map(function(item){
-    var esc=window.SughraCart.escapeHTML,fmt=window.SughraCart.formatPrice;
+    var esc=window.SughraCart.escapeHTML,fmt=window.SughraCart.formatPrice,img=window.SughraCart.getProductImage(item.id);
     var nameLabel=item.variationLabel?esc(item.name)+" — "+esc(item.variationLabel):esc(item.name);
     var subLabel=item.variationLabel?fmt(item.price):esc(item.pack)+" · "+fmt(item.price);
-    return '<div class="cart-item"><div class="cart-item-main"><div><h4>'+nameLabel+'</h4><p>'+subLabel+'</p>'+
+    var thumb=img?'<img src="'+esc(img)+'" alt="" loading="lazy">':"";
+    return '<div class="cart-item">'+thumb+'<div class="cart-item-main"><div><h4>'+nameLabel+'</h4><p>'+subLabel+'</p>'+
       '<div class="quantity-controls"><button onclick="changeQuantity(\''+item.cartKey+'\',-1)" aria-label="Decrease quantity">\u2212</button><span>'+item.quantity+'</span><button onclick="changeQuantity(\''+item.cartKey+'\',1)" aria-label="Increase quantity">+</button></div>'+
+      '<button class="remove-item" type="button" onclick="removeCartItem(\''+item.cartKey+'\')">Remove</button>'+
       '</div><strong>'+fmt(item.price*item.quantity)+'</strong></div></div>';
   }).join("");
 }
@@ -226,6 +231,11 @@ function closeCart(){document.getElementById("cartOverlay").classList.remove("op
 function overlayClick(event){if(event.target.id==="cartOverlay")closeCart()}
 function changeQuantity(cartKey,change){
   cart=window.SughraCart.changeQuantity(cart,cartKey,change);
+  window.SughraCart.saveCart(cart);
+  renderCart();
+}
+function removeCartItem(cartKey){
+  cart=window.SughraCart.removeItem(cart,cartKey);
   window.SughraCart.saveCart(cart);
   renderCart();
 }
@@ -246,11 +256,15 @@ function sendWhatsAppOrder(){
   if(!cart.length)return;
   var totals=window.SughraCart.cartTotals(cart);
   if(typeof gtag==="function"){
+    gtag("event","begin_checkout",{currency:"PKR",value:totals.totalPrice,items:cart.map(function(item){return{item_id:String(item.id),item_name:item.name,price:item.price,quantity:item.quantity}})});
     gtag("event","whatsapp_order_click",{currency:"PKR",value:totals.totalPrice,items:cart.map(function(item){return{item_id:String(item.id),item_name:item.name,price:item.price,quantity:item.quantity}})});
   }
   window.open(window.SughraCart.whatsappOrderUrl(cart),"_blank");
 }
 document.addEventListener("keydown",function(event){if(event.key==="Escape")closeCart()});
+if(typeof gtag==="function"){
+  gtag("event","view_item",{currency:"PKR",value:VARIATIONS[0].price,items:[{item_id:String(PRODUCT_ID),item_name:PRODUCT_NAME,price:VARIATIONS[0].price}]});
+}
 renderCart();
 </script>
 </body>
