@@ -1,6 +1,19 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sughras-mart.pages.dev/</loc>
+  </url>
+  <url>
+    <loc>https://sughras-mart.pages.dev/products/frozen-besan-bhallay/</loc>
+  </url>
+  <url>
+    <loc>https://sughras-mart.pages.dev/products/dahi-pakoriyan/</loc>
+  </url>
+  <url>
+    <loc>https://sughras-mart.pages.dev/products/dahi-boondi/</loc>
+  </url>
+  <url>
+    <loc>https://sughras-mart.pages.dev/products/mustard-oil/</loc>
   </url>
 </urlset>
