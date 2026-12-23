@@ -203,9 +203,14 @@ footer a{color:#FFD078}
 <script>
 var PRODUCT_ID=2,PRODUCT_NAME="Dahi Pakoriyan",PRODUCT_PACK_LABEL="Available in 250g, 500g and 1kg packs";
 var VARIATIONS=[{label:"250g",price:160},{label:"500g",price:320},{label:"1kg",price:640}];
-var cart=window.SughraCart.loadCart();
+var cart=window.SughraCart?window.SughraCart.loadCart():[];
 
 function renderCart(){
+  if(!window.SughraCart){
+    document.getElementById("cartItems").innerHTML='<div class="cart-empty">The cart could not load. Please refresh this page.<br>If this keeps happening, check that assets/cart.js is uploaded.</div>';
+    document.getElementById("checkoutButton").disabled=true;
+    return;
+  }
   var totals=window.SughraCart.cartTotals(cart);
   document.getElementById("cartCount").textContent=totals.totalQuantity;
   document.getElementById("cartTotal").textContent=window.SughraCart.formatPrice(totals.totalPrice);
@@ -240,6 +245,10 @@ function removeCartItem(cartKey){
   renderCart();
 }
 function addToCart(){
+  if(!window.SughraCart){
+    alert("Sorry, the order cart could not load on this page. Please refresh and try again. If this keeps happening, check that assets/cart.js is uploaded at the right path.");
+    return;
+  }
   var quantityInput=document.getElementById("pageQuantity"),quantity=Number(quantityInput.value);
   if(!Number.isInteger(quantity)||quantity<1){alert("Please enter a whole-number quantity of 1 or more.");return}
   var variantIndex=Number(document.getElementById("variantSelect").value)||0;
