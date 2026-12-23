@@ -59,12 +59,16 @@ gtag('config','G-JFWY5BZYKF');
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.65;background:#fff}
 a{color:inherit;text-decoration:none}
-header{border-bottom:1px solid var(--border);background:#fff}
+button,input{font:inherit}
+header{border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:50}
 .container{width:min(1080px,92%);margin:auto}
-.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:var(--green);font-family:Georgia,serif;font-size:22px;font-weight:bold}
 .brand img{width:42px;height:52px;object-fit:contain}
+.header-actions{display:flex;align-items:center;gap:12px}
 .home-link{color:var(--terra);font-size:13px;font-weight:bold}
+.cart-button{border:1px solid var(--border);background:#fff;color:var(--green);border-radius:30px;padding:9px 13px;font-weight:700;font-size:12px;min-height:44px}
+.cart-count{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--text);border-radius:50%;width:21px;height:21px;margin-left:4px;font-size:11px}
 main{padding:38px 0 55px}
 .breadcrumb{font-size:12px;color:var(--muted);margin-bottom:25px}
 .breadcrumb a{color:var(--green)}
@@ -81,7 +85,13 @@ h2{font-family:Georgia,serif;color:var(--green);font-size:22px;font-weight:norma
 ul{padding-left:21px;color:var(--muted);font-size:14px}
 li{margin:5px 0}
 .note{font-size:13px;color:var(--muted);margin-top:15px}
+.order-controls{display:flex;align-items:center;gap:10px;margin-top:18px}
+.order-controls input{width:78px;min-width:78px;padding:11px 7px;text-align:center;border:1px solid var(--border);border-radius:5px;font-size:14px}
+.order-controls input:focus{outline:1px solid var(--terra);border-color:var(--terra)}
+.add-button{background:var(--green);color:#fff;border:0;border-radius:5px;padding:13px 18px;font-weight:bold;font-size:13px;min-height:44px;flex:1}
+.add-button:hover{background:var(--green2)}
 .cta{display:inline-block;background:var(--wa);color:#fff;padding:13px 22px;border-radius:5px;font-weight:bold;font-size:14px;margin-top:20px}
+.secondary-note{font-size:12px;color:var(--muted);margin-top:10px}
 .delivery{font-size:12px;color:var(--muted);margin-top:12px}
 .related{margin-top:48px;padding-top:25px;border-top:1px solid var(--border)}
 .related h2{margin-top:0}
@@ -90,14 +100,38 @@ li{margin:5px 0}
 footer{background:#12392F;color:#fff;text-align:center;padding:24px 12px;font-size:12px}
 footer p{color:#D5E2D9;margin:4px}
 footer a{color:#FFD078}
-@media(max-width:680px){.header-inner{min-height:65px}.brand{font-size:18px}.brand img{width:34px;height:43px}main{padding-top:25px}.product-layout{grid-template-columns:1fr;gap:22px}.product-photo{min-height:250px;height:270px}.product-photo img{max-height:250px}h1{font-size:32px}}
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100}
+.cart-overlay.open{display:block}
+.cart-panel{position:absolute;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;padding:21px;overflow-y:auto;box-shadow:-5px 0 25px rgba(0,0,0,.12)}
+.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px}
+.cart-header h2{color:var(--green);font-family:Georgia,serif;font-weight:normal;font-size:20px}
+.close-cart{border:0;background:transparent;font-size:26px;color:var(--muted)}
+.cart-empty{color:var(--muted);text-align:center;padding:34px 5px;font-size:13px}
+.cart-empty a{color:var(--terra);font-weight:bold}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item img{width:52px;height:52px;object-fit:contain;background:#F1F5EC;border-radius:6px;flex-shrink:0}
+.cart-item-main{flex:1;display:flex;justify-content:space-between;gap:10px}
+.cart-item h4{color:var(--green);font-size:12px}
+.cart-item p{color:var(--muted);font-size:11px}
+.quantity-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
+.quantity-controls button{border:1px solid var(--border);background:#fff;border-radius:4px;width:25px;height:25px;color:var(--green)}
+.remove-item{border:0;background:transparent;color:var(--terra);font-size:11px;font-weight:bold;margin-top:7px}
+.cart-total{display:flex;justify-content:space-between;padding:19px 0;font-weight:bold;color:var(--green);font-size:13px}
+.cart-note{color:var(--muted);font-size:10px;margin-bottom:14px}
+.checkout-button{width:100%;background:var(--wa);color:#fff;border:0;border-radius:5px;padding:13px;font-weight:bold;font-size:13px;min-height:44px}
+.checkout-button:disabled{opacity:.45;cursor:not-allowed}
+.continue-shopping{display:block;text-align:center;margin-top:12px;color:var(--green);font-size:12px;font-weight:bold}
+@media(max-width:680px){.header-inner{min-height:65px}.brand{font-size:18px}.brand img{width:34px;height:43px}main{padding-top:25px}.product-layout{grid-template-columns:1fr;gap:22px}.product-photo{min-height:250px;height:270px}.product-photo img{max-height:250px}h1{font-size:32px}.home-link{display:none}.order-controls{gap:7px}.order-controls input{width:62px;min-width:62px;padding:9px 5px}}
 </style>
 </head>
 <body>
 <header>
 <div class="container header-inner">
 <a class="brand" href="/" aria-label="Sughra's Mart home"><img src="/sughra-logo.png" alt="Sughra's Mart logo"><span>Sughra's Mart</span></a>
+<div class="header-actions">
 <a class="home-link" href="/#products">View all products</a>
+<button class="cart-button" id="cartButton" onclick="openCart()" type="button">My Order <span class="cart-count" id="cartCount">0</span></button>
+</div>
 </div>
 </header>
 <main class="container">
@@ -111,6 +145,10 @@ footer a{color:#FFD078}
 <h1>Frozen Besan Bhallay – Pack of 12</h1>
 <p class="description">Already-fried besan (gram flour) bhallay, conveniently prepared and frozen for your chaat cravings. Soak in lukewarm water until soft, gently squeeze out excess water, and add to yoghurt or chaat.</p>
 <div class="price-panel"><div class="price">Rs. 250</div><div class="pack">Pack of 12 pieces</div></div>
+<div class="order-controls">
+<input id="pageQuantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Quantity">
+<button class="add-button" type="button" onclick="addToCart()">Add to Order</button>
+</div>
 <h2>How to prepare</h2>
 <ul>
 <li>Remove the required number of bhallay from the freezer.</li>
@@ -120,7 +158,7 @@ footer a{color:#FFD078}
 </ul>
 <h2>Storage</h2>
 <p class="note">Keep frozen.</p>
-<a class="cta" href="https://wa.me/923335513428?text=Assalam-o-Alaikum%20Sughra%27s%20Mart%2C%20I%27m%20interested%20in%20Frozen%20Besan%20Bhallay%20(Pack%20of%2012)%20for%20Rs.%20250.%20Please%20confirm%20availability." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{product_name:'Frozen Besan Bhallay'});">Enquire / Order on WhatsApp</a>
+<a class="cta" href="https://wa.me/923335513428?text=Assalam-o-Alaikum%20Sughra%27s%20Mart%2C%20I%27m%20interested%20in%20Frozen%20Besan%20Bhallay%20(Pack%20of%2012)%20for%20Rs.%20250.%20Please%20confirm%20availability." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{product_name:'Frozen Besan Bhallay'});">Have a question? Message us on WhatsApp</a>
 <p class="delivery">Delivery across Rawalpindi and Islamabad. Delivery charges and availability are confirmed on WhatsApp.</p>
 </div>
 </article>
@@ -135,5 +173,71 @@ footer a{color:#FFD078}
 </section>
 </main>
 <footer><p><strong>Sughra's Mart</strong> — Everyday Essentials. Better Prices.</p><p>Serving Rawalpindi and Islamabad</p><p><a href="/">Home</a> · <a href="/#contact">Contact us</a></p></footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
+<div class="cart-panel">
+<div class="cart-header"><h2>Your Order</h2><button class="close-cart" onclick="closeCart()" aria-label="Close order">&times;</button></div>
+<div id="cartItems"></div>
+<div class="cart-total"><span>Estimated Subtotal</span><span id="cartTotal">Rs. 0</span></div>
+<p class="cart-note">Delivery charges are not included. Product availability, final total, delivery charges and payment method will be confirmed with you on WhatsApp.</p>
+<button class="checkout-button" id="checkoutButton" onclick="sendWhatsAppOrder()" disabled>Send Order on WhatsApp</button>
+<a class="continue-shopping" href="/#products">Continue Shopping</a>
+</div>
+</div>
+
+<script src="/assets/cart.js"></script>
+<script>
+var CURRENT_PRODUCT={id:1,name:"Frozen Besan Bhallay – Pack of 12",variationLabel:null,price:250,pack:"12 pieces",image:"/images/frozen-besan-bhallay-12pcs.jpg"};
+var cart=window.SughraCart.loadCart();
+
+function renderCart(){
+  var totals=window.SughraCart.cartTotals(cart);
+  document.getElementById("cartCount").textContent=totals.totalQuantity;
+  document.getElementById("cartTotal").textContent=window.SughraCart.formatPrice(totals.totalPrice);
+  var cartItems=document.getElementById("cartItems"),checkoutButton=document.getElementById("checkoutButton");
+  checkoutButton.disabled=cart.length===0;
+  if(!cart.length){
+    cartItems.innerHTML='<div class="cart-empty">Your order list is empty.<br><a href="/#products">Browse Products</a> to get started.</div>';
+    return;
+  }
+  cartItems.innerHTML=cart.map(function(item){
+    var esc=window.SughraCart.escapeHTML,fmt=window.SughraCart.formatPrice;
+    var nameLabel=item.variationLabel?esc(item.name)+" — "+esc(item.variationLabel):esc(item.name);
+    var subLabel=item.variationLabel?fmt(item.price):esc(item.pack)+" · "+fmt(item.price);
+    return '<div class="cart-item"><div class="cart-item-main"><div><h4>'+nameLabel+'</h4><p>'+subLabel+'</p>'+
+      '<div class="quantity-controls"><button onclick="changeQuantity(\''+item.cartKey+'\',-1)" aria-label="Decrease quantity">\u2212</button><span>'+item.quantity+'</span><button onclick="changeQuantity(\''+item.cartKey+'\',1)" aria-label="Increase quantity">+</button></div>'+
+      '</div><strong>'+fmt(item.price*item.quantity)+'</strong></div></div>';
+  }).join("");
+}
+function openCart(){document.getElementById("cartOverlay").classList.add("open");document.body.style.overflow="hidden"}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("open");document.body.style.overflow=""}
+function overlayClick(event){if(event.target.id==="cartOverlay")closeCart()}
+function changeQuantity(cartKey,change){
+  cart=window.SughraCart.changeQuantity(cart,cartKey,change);
+  window.SughraCart.saveCart(cart);
+  renderCart();
+}
+function addToCart(){
+  var quantityInput=document.getElementById("pageQuantity"),quantity=Number(quantityInput.value);
+  if(!Number.isInteger(quantity)||quantity<1){alert("Please enter a whole-number quantity of 1 or more.");return}
+  cart=window.SughraCart.addItem(cart,{id:CURRENT_PRODUCT.id,name:CURRENT_PRODUCT.name,variationLabel:CURRENT_PRODUCT.variationLabel,price:CURRENT_PRODUCT.price,pack:CURRENT_PRODUCT.pack,quantity:quantity});
+  window.SughraCart.saveCart(cart);
+  renderCart();
+  if(typeof gtag==="function"){
+    gtag("event","add_to_cart",{currency:"PKR",value:CURRENT_PRODUCT.price*quantity,items:[{item_id:String(CURRENT_PRODUCT.id),item_name:CURRENT_PRODUCT.name,price:CURRENT_PRODUCT.price,quantity:quantity}]});
+  }
+  openCart();
+}
+function sendWhatsAppOrder(){
+  if(!cart.length)return;
+  var totals=window.SughraCart.cartTotals(cart);
+  if(typeof gtag==="function"){
+    gtag("event","whatsapp_order_click",{currency:"PKR",value:totals.totalPrice,items:cart.map(function(item){return{item_id:String(item.id),item_name:item.name,price:item.price,quantity:item.quantity}})});
+  }
+  window.open(window.SughraCart.whatsappOrderUrl(cart),"_blank");
+}
+document.addEventListener("keydown",function(event){if(event.key==="Escape")closeCart()});
+renderCart();
+</script>
 </body>
 </html>
