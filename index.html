@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#174C3C">
-
 <meta name="description" content="Shop chatpata favourites, speciality foods and everyday essentials at Sughra's Mart. Serving Rawalpindi and Islamabad with convenient WhatsApp ordering.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://sughras-mart.pages.dev/">
@@ -504,10 +503,7 @@ section.content-section{padding:56px 0}
   font-size:14px;
   margin:5px 0;
 }
-.product-name-link{
-  color:inherit;
-  text-decoration:none;
-}
+.product-name-link{color:inherit;text-decoration:none}
 .product-name-link:hover{color:var(--terracotta)}
 .product-description{
   color:var(--muted);
@@ -606,9 +602,11 @@ section.content-section{padding:56px 0}
   font-size:13px;
 }
 .about-copy strong{color:var(--green)}
+
+/* Delivery and payment information */
 .delivery-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,1fr);
   gap:17px;
   margin-top:27px;
 }
@@ -617,9 +615,38 @@ section.content-section{padding:56px 0}
   border:1px solid var(--border);
   border-radius:8px;
   padding:22px;
+  box-shadow:0 4px 16px rgba(23,76,60,.04);
 }
 .delivery-card h3{color:var(--green);font-size:15px;margin-bottom:9px}
 .delivery-card p{color:var(--muted);font-size:12px}
+.delivery-card ul{
+  color:var(--muted);
+  font-size:12px;
+  padding-left:18px;
+  margin-top:9px;
+}
+.delivery-card li{margin:5px 0}
+.delivery-highlight{
+  display:inline-block;
+  color:var(--green);
+  background:#EAF2EC;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:11px;
+}
+.delivery-note{
+  max-width:760px;
+  margin:22px auto 0;
+  padding:14px 17px;
+  background:var(--soft);
+  border-left:4px solid var(--terracotta);
+  border-radius:5px;
+  color:var(--text);
+  font-size:12px;
+  text-align:center;
+}
 
 .contact-band{
   background:var(--green);
@@ -792,6 +819,7 @@ footer p{color:#D5E2D9;font-size:11px}
   .product-grid{grid-template-columns:repeat(3,1fr)}
   .category-grid{grid-template-columns:repeat(3,1fr)}
   .brand-name{font-size:21px}
+  .delivery-grid{grid-template-columns:repeat(2,1fr)}
 }
 
 @media(max-width:650px){
@@ -1035,33 +1063,49 @@ footer p{color:#D5E2D9;font-size:11px}
     <div class="container">
 
       <div class="section-heading">
-        <small>Good to know</small>
-        <h2>Delivery &amp; Payment</h2>
-        <p>Clear arrangements before your order is dispatched.</p>
+        <small>Simple and transparent</small>
+        <h2>Delivery &amp; Ordering Information</h2>
+        <p>Know how ordering, delivery charges and payment work before you confirm.</p>
       </div>
 
       <div class="delivery-grid">
 
         <div class="delivery-card">
-          <h3>Delivery Area</h3>
+          <span class="delivery-highlight">Where we deliver</span>
+          <h3>Rawalpindi &amp; Islamabad</h3>
           <p>
-            We currently deliver across Rawalpindi and Islamabad.
-            Delivery charges are separate from product prices and
-            will be confirmed with you before dispatch.
+            We currently serve customers across Rawalpindi and Islamabad.
+            Delivery availability and the estimated delivery arrangement
+            are confirmed with you on WhatsApp.
           </p>
         </div>
 
         <div class="delivery-card">
-          <h3>Payment Options</h3>
+          <span class="delivery-highlight">Payment methods</span>
+          <h3>Choose the delivery arrangement</h3>
+          <ul>
+            <li><strong>Our own delivery:</strong> Cash on Delivery. Pay when your order is delivered.</li>
+            <li><strong>Third-party delivery:</strong> Advance payment is required before dispatch.</li>
+          </ul>
+        </div>
+
+        <div class="delivery-card">
+          <span class="delivery-highlight">Before dispatch</span>
+          <h3>Confirm your order</h3>
           <p>
-            Cash on Delivery is available when your order is delivered
-            through our own delivery arrangement. For Bykea, inDrive
-            or other third-party courier services, advance payment
-            is required before dispatch.
+            We confirm product availability, delivery charges and your final
+            payable amount with you on WhatsApp before proceeding with dispatch.
           </p>
         </div>
 
       </div>
+
+      <div class="delivery-note">
+        <strong>Please note:</strong> Delivery charges are separate from product prices.
+        Your order is not confirmed until product availability, the delivery arrangement
+        and the final amount have been agreed with you on WhatsApp.
+      </div>
+
     </div>
   </section>
 
@@ -1120,6 +1164,8 @@ footer p{color:#D5E2D9;font-size:11px}
     <p class="cart-note">
       Delivery charges are not included. Product availability, final total,
       delivery charges and payment method will be confirmed with you on WhatsApp.
+      Cash on Delivery is available for our own deliveries. Third-party deliveries
+      require advance payment.
     </p>
 
     <button
