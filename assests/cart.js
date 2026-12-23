@@ -24,6 +24,20 @@
   var STORAGE_KEY = "sughraMartCartV1";
   var WHATSAPP_NUMBER = "923335513428";
 
+  // Product id -> image path. Used only to show a thumbnail in the cart
+  // drawer; it is NOT stored in the cart item, so the saved item shape
+  // stays exactly { cartKey, id, name, variationLabel, price, pack, quantity }.
+  var PRODUCT_IMAGES = {
+    1: "/images/frozen-besan-bhallay-12pcs.jpg",
+    2: "/images/dahi-pakoriyan.jpg",
+    3: "/images/dahi-boondi.jpg",
+    4: "/images/sarson-ka-tail.jpg"
+  };
+
+  function getProductImage(id) {
+    return PRODUCT_IMAGES[id] || "";
+  }
+
   function formatPrice(price) {
     return "Rs. " + Number(price || 0).toLocaleString("en-PK");
   }
@@ -162,6 +176,7 @@
     WHATSAPP_NUMBER: WHATSAPP_NUMBER,
     formatPrice: formatPrice,
     escapeHTML: escapeHTML,
+    getProductImage: getProductImage,
     makeCartKey: makeCartKey,
     loadCart: loadCart,
     saveCart: saveCart,
